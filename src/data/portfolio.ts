@@ -22,7 +22,7 @@ export const profile = {
   links: {
     github: "https://github.com/AmineGuitouni",
     linkedin: "https://www.linkedin.com/in/mohamed-amine-guitouni-44a400328/",
-    cv: "https://drive.google.com/file/d/1lvfpmACQrBXOJn74oiX2xurdF196aI1n/view?usp=sharing",
+    cv: "/cv.pdf",
     whatsapp: "https://wa.me/21656522039",
     mail: "https://mail.google.com/mail/?view=cm&fs=1&to=guitouni.medamine@gmail.com",
   },
