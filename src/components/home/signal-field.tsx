@@ -58,6 +58,8 @@ export default function SignalField({ ink = "17,17,17", accent = "255,106,61", c
 
     const resize = () => {
       const rect = host.getBoundingClientRect();
+      // Hidden while another page is showing: keep the last size, as an empty canvas can't be drawn.
+      if (rect.width < 1 || rect.height < 1) return;
       width = rect.width;
       height = rect.height;
       dpr = Math.min(window.devicePixelRatio || 1, 2);

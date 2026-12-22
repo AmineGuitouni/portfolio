@@ -10,7 +10,7 @@ import MegaTelScene from "./work-scenes/megatel-scene";
 import MegaShopScene from "./work-scenes/megashop-scene";
 import LaundererScene from "./work-scenes/launderer-scene";
 import ChessScene from "./work-scenes/chess-scene";
-import VickersScene from "./work-scenes/vickers-scene";
+import LitterScene from "./work-scenes/litter-scene";
 import PfeScene from "./work-scenes/pfe-scene";
 import { STAGE_H, STAGE_W } from "./work-scenes/stage";
 import { moreWork, projects, type Project } from "@/data/portfolio";
@@ -21,7 +21,7 @@ const SCENES: Record<string, React.ComponentType> = {
   launderer: LaundererScene,
   megashop: MegaShopScene,
   "rust-chess-engine": ChessScene,
-  "vickers-hardness": VickersScene,
+  "yolo26n-ds-csa": LitterScene,
   "ai-business-platform": PfeScene,
 };
 
@@ -201,7 +201,7 @@ export default function Work() {
   return (
     <section id="work" className="px-4 py-24 md:px-8">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="05" label="Work" aside="Platforms that run real businesses, an award-winning AI product, a chess engine written from scratch and a vision model I trained myself.">
+        <SectionHeading index="05" label="Work" aside="Platforms that run real businesses, an award-winning AI product, a chess engine written from scratch and research on seeing very small things.">
           Selected <span className={serif}>work.</span>
         </SectionHeading>
 
@@ -241,7 +241,7 @@ export default function Work() {
 
         <div className="mt-8 grid gap-2 sm:grid-cols-2">
           {moreWork.map((w) => (
-            <a key={w.name} href={w.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white px-4 py-3 press [--press:0.985] hover:border-black/20">
+            <a key={w.name} href={w.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white px-4 py-3 press [--press:0.985] hover:border-black/20 sm:[&:last-child:nth-child(odd)]:col-span-2">
               <span className="min-w-0">
                 <span className="font-medium">{w.name}</span>
                 <span className="ml-2 text-sm text-[#8A8A85]">{w.note}</span>

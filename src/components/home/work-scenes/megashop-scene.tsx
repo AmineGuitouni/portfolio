@@ -50,7 +50,7 @@ export default function MegaShopScene() {
         <div className="absolute inset-0" style={{ background: C.surface, color: C.fg }}>
           {/* Header */}
           <div className="flex h-8 items-center gap-3 border-b bg-white px-3 text-[7.5px] font-semibold uppercase tracking-[0.08em]" style={{ borderColor: C.high }}>
-            <Image src="/work/megashop-mark.png" alt="" width={18} height={15} />
+            <Image src="/work/megashop-mark.png" alt="" width={18} height={15} style={{ width: 18, height: 15 }} className="shrink-0 max-w-none" />
             <span className="relative" style={{ color: C.primary }}>
               Shop
               <span className="absolute -bottom-[9px] left-0 h-[2px] w-full" style={{ background: C.primary }} />
@@ -101,6 +101,7 @@ export default function MegaShopScene() {
                 {/* Print area */}
                 <motion.rect
                   x="76" y="96" width="48" height="40" rx="3" fill="none" stroke="#fff" strokeWidth="1.2" strokeDasharray="3 3"
+                  initial={{ opacity: 0.6 }}
                   animate={{ opacity: logoPlaced ? 0 : uploading ? [0.3, 1, 0.3] : 0.6 }}
                   transition={{ duration: 0.8, repeat: uploading ? Infinity : 0 }}
                 />

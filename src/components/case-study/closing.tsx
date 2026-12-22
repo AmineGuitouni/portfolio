@@ -5,7 +5,7 @@ import { Eyebrow, Glow, Magnetic, Reveal, serif } from "@/components/home/shared
 import { profile, projects } from "@/data/portfolio";
 
 /** The end of every case study: the next project, a contact card and the footer. */
-export default function Closing({ slug, accent = "#FF6A3D" }: { slug: string; accent?: string }) {
+export default function Closing({ slug, accent = "#FF6A3D", pitch = "Need a platform" }: { slug: string; accent?: string; pitch?: string }) {
   const index = projects.findIndex((p) => p.slug === slug);
   const next = projects[(index + 1) % projects.length];
 
@@ -32,7 +32,7 @@ export default function Closing({ slug, accent = "#FF6A3D" }: { slug: string; ac
           <div className="relative">
             <Eyebrow dark>Contact</Eyebrow>
             <h2 className="mt-5 text-3xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-4xl">
-              Need a platform{" "}
+              {pitch}{" "}
               <span className={serif} style={{ color: accent }}>
                 like this?
               </span>

@@ -5,12 +5,15 @@ import { ChessTile } from "./chess/chess-tile";
 import { AssistantTile, CountUp, MachinesTile, RealtimeTile, StreamTile } from "./demo-tiles";
 import { EASE, SectionHeading, serif } from "./shared";
 import ProjectGlyph from "@/components/project-glyph";
-import { languages, projects, stats } from "@/data/portfolio";
+import { languages, moreWork, projects, stats } from "@/data/portfolio";
 
 function Tile({ className = "", title, tag, project, children, delay = 0 }: { className?: string; title: string; tag: string; project?: string; children: React.ReactNode; delay?: number }) {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
+  // A project card by slug, or a smaller project by name
   const p = projects.find((x) => x.slug === project);
+  const link = p ? p.links[0] : moreWork.find((x) => x.name === project);
+  const name = p?.name ?? project;
   return (
     <motion.div
       data-sleep
@@ -32,10 +35,10 @@ function Tile({ className = "", title, tag, project, children, delay = 0 }: { cl
           <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#8A8A85]">{tag}</p>
           <h3 className="mt-1 text-lg font-semibold tracking-tight">{title}</h3>
         </div>
-        {p && (p.links[0] ? (
-          <a href={p.links[0].href} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full border border-black/10 px-2.5 py-1 text-[11px] font-medium press hover:bg-[#111] hover:text-white">{p.name} ↗</a>
+        {name && (link ? (
+          <a href={link.href} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full border border-black/10 px-2.5 py-1 text-[11px] font-medium press hover:bg-[#111] hover:text-white">{name} ↗</a>
         ) : (
-          <span className="shrink-0 rounded-full bg-[#F3F2EE] px-2.5 py-1 text-[11px] font-medium text-[#55554F]">{p.name}</span>
+          <span className="shrink-0 rounded-full bg-[#F3F2EE] px-2.5 py-1 text-[11px] font-medium text-[#55554F]">{name}</span>
         ))}
       </div>
       <div className="relative min-h-0 flex-1">{children}</div>
@@ -102,7 +105,7 @@ export default function Proof() {
           <Tile tag="Multi-tenant SaaS" title="Machine operations" project="launderer" delay={0.05}>
             <MachinesTile />
           </Tile>
-          <Tile tag="PyTorch · U-Net" title="Hardness from a microscope" project="vickers-hardness" delay={0.1}>
+          <Tile tag="PyTorch · U-Net" title="Hardness from a microscope" project="Vickers Vision" delay={0.1}>
             <div className="relative aspect-square overflow-hidden rounded-xl bg-[#14141A]">
               <ProjectGlyph slug="vickers-hardness" color="#B8FF3D" ink="#FAFAF7" className="size-full" />
               <span className="absolute bottom-2 left-2 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[10px] text-[#B8FF3D]">4 corners · HV computed</span>

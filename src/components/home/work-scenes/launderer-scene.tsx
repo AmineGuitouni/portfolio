@@ -61,7 +61,7 @@ export default function LaundererScene() {
         <div className="absolute left-3 top-3 h-[274px] w-[262px] rounded-[22px] bg-[#05101a] p-[7px] shadow-[0_24px_50px_rgba(11,28,44,0.35)]">
           <div className="relative h-full overflow-hidden rounded-[16px] text-white" style={{ background: `linear-gradient(180deg, ${K.top}, ${K.bottom})` }}>
             <div className="flex items-center justify-between px-3 pt-2.5">
-              <Image src="/work/launderer-logo-dark.png" alt="Launderer" width={64} height={23} />
+              <Image src="/work/launderer-logo-dark.png" alt="Launderer" width={64} height={23} style={{ width: 64, height: 23 }} className="shrink-0 max-w-none" />
               <span className="rounded-full px-1.5 py-0.5 text-[7px]" style={{ background: K.cardFill, border: `1px solid ${K.cardStroke}`, color: K.muted }}>EN · ES</span>
             </div>
 
@@ -214,7 +214,7 @@ export default function LaundererScene() {
         {/* Cloud SaaS store dashboard */}
         <div className="absolute right-3 top-3 h-[274px] w-[178px] rounded-xl border border-slate-200 bg-white p-2.5 text-slate-800 shadow-[0_18px_40px_rgba(15,23,42,0.12)]">
           <div className="flex items-center justify-between">
-            <Image src="/work/launderer-logo.png" alt="" width={58} height={21} />
+            <Image src="/work/launderer-logo.png" alt="" width={58} height={21} style={{ width: 58, height: 21 }} className="shrink-0 max-w-none" />
             <span className="flex items-center gap-1 text-[6.5px] font-semibold text-emerald-600">
               <span className="relative flex size-1.5">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />

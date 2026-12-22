@@ -17,13 +17,13 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.guitouni-studio.online"),
+  metadataBase: new URL("https://www.guitouni-amine.me"),
   title: "Mohamed Amine Guitouni — Full-Stack & Systems Engineer",
   description: "Portfolio of Mohamed Amine Guitouni, a full-stack & systems engineer building products end to end with Next.js, Go, Rust, PostgreSQL and AI.",
   openGraph: {
     title: "Mohamed Amine Guitouni — Full-Stack & Systems Engineer",
     description: "Platforms, realtime systems and applied AI — React interfaces, Go and Rust services, PostgreSQL data, shipped to production.",
-    url: "https://www.guitouni-studio.online",
+    url: "https://www.guitouni-amine.me",
     images: [
       {
         url: "/meta_image.png",

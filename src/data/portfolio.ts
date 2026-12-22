@@ -82,7 +82,7 @@ export const stack: StackGroup[] = [
       { name: "Node.js", note: "Express APIs with OpenAPI docs", usedIn: ["Launderer Remote"] },
       { name: "Go", note: "Gin API, media & AI handlers", usedIn: ["MegaTel"] },
       { name: "Rust", note: "Axum, Tokio, SQLx services", usedIn: ["MegaShop", "Launderer", "Chess Engine"] },
-      { name: "Python", note: "FastAPI services & ML", usedIn: ["Vickers"] },
+      { name: "Python", note: "FastAPI services & ML", usedIn: ["DS-CSA", "Vickers"] },
       { name: "FastAPI", note: "Model-serving & security APIs", usedIn: ["Vickers"] },
     ],
   },
@@ -118,7 +118,7 @@ export const stack: StackGroup[] = [
       { name: "LLM APIs", note: "OpenAI · Claude · Gemini · Cohere", usedIn: ["MegaTel", "Launderer", "AI Platform"] },
       { name: "LangChain & RAG", note: "Embeddings, retrieval, semantic search", usedIn: ["MegaTel", "AI Platform"] },
       { name: "Tool calling & MCP", note: "Agents that act on real data", usedIn: ["Launderer", "AI Console"] },
-      { name: "PyTorch", note: "U-Net vision models", usedIn: ["Vickers"] },
+      { name: "PyTorch", note: "Detection & segmentation models", usedIn: ["DS-CSA", "Vickers"] },
       { name: "Hugging Face", note: "Transformer inference (RoBERTa)", usedIn: [] },
     ],
   },
@@ -237,6 +237,33 @@ export const projects: Project[] = [
     visibility: "private",
   },
   {
+    slug: "yolo26n-ds-csa",
+    name: "YOLO26n-DS-CSA",
+    kind: "Research · Computer vision",
+    year: "2026",
+    tagline: "Spotting litter 17 pixels wide, in real time.",
+    summary:
+      "Fast detectors lose small objects in their first layers. This research project reworks YOLO26n to keep that detail, so it finds more small objects without getting worse at large ones.",
+    role: "Research · with Oumaima Fdhila",
+    highlights: [
+      "Dual stem: a full-resolution path beside the pretrained one",
+      "Cross-scale attention lets fine detail see the whole scene",
+      "15 models trained and tested over three rounds",
+      "Open source, with the code, a notebook and the raw results",
+    ],
+    metrics: [
+      { value: "+4.5", label: "AP on small objects" },
+      { value: "62 FPS", label: "on an A100 GPU" },
+      { value: "2.9M", label: "parameters" },
+    ],
+    stack: ["PyTorch", "Python", "Ultralytics", "pycocotools"],
+    credits: "Research with Oumaima Fdhila",
+    links: [{ label: "GitHub", href: "https://github.com/OumaimaFdhila/yolo26n-ds-csa" }],
+    accent: "#D91E63",
+    visibility: "public",
+    caseStudy: true,
+  },
+  {
     slug: "rust-chess-engine",
     name: "Rust Chess Engine",
     kind: "Engine · Desktop app",
@@ -291,34 +318,11 @@ export const projects: Project[] = [
     accent: "#7DD5DE",
     visibility: "public",
   },
-  {
-    slug: "vickers-hardness",
-    name: "Vickers Vision",
-    kind: "Computer vision",
-    year: "2024",
-    tagline: "Measuring metal hardness from a microscope image.",
-    summary:
-      "A U-Net model that finds the corners of Vickers indentations in microscope images to automate hardness measurement — with a custom labelling tool and a FastAPI inference endpoint.",
-    role: "ML engineering",
-    highlights: [
-      "U-Net trained on a hand-labelled dataset",
-      "Labelling and visual verification tools",
-      "FastAPI endpoint for integration in lab software",
-    ],
-    metrics: [
-      { value: "U-Net", label: "architecture" },
-      { value: "4", label: "corners per indent" },
-      { value: "API", label: "inference" },
-    ],
-    stack: ["PyTorch", "OpenCV", "FastAPI", "Python"],
-    links: [{ label: "GitHub", href: "https://github.com/AmineGuitouni/Vickers-hardness-measurement" }],
-    accent: "#B8FF3D",
-    visibility: "public",
-  },
 ];
 
 
 export const moreWork = [
+  { name: "Vickers Vision", note: "Measures metal hardness from microscope images", href: "https://github.com/AmineGuitouni/Vickers-hardness-measurement" },
   { name: "AI Chat Console", note: "Multi-provider terminal chat with tool calling & MCP", href: "https://github.com/AmineGuitouni/console-ai-chat" },
   { name: "Courima", note: "E-learning platform with an AI virtual teacher", href: "https://courima.guitouni-amine.me" },
   { name: "Wordle Clone", note: "Daily challenges & leaderboards", href: "https://wordle.guitouni-amine.me/" },

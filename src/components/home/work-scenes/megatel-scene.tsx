@@ -59,7 +59,7 @@ export default function MegaTelScene() {
         >
           {/* Sidebar rail */}
           <div className="flex w-11 shrink-0 flex-col items-center gap-2.5 border-r pt-2.5" style={{ background: C.chrome, borderColor: C.border }}>
-            <Image src="/work/megatel-mark.png" alt="" width={26} height={19} className="mb-1" />
+            <Image src="/work/megatel-mark.png" alt="" width={26} height={19} style={{ width: 26, height: 19 }} className="shrink-0 max-w-none mb-1" />
             {[LuLayoutDashboard, LuCalendarDays, LuPhoneForwarded, LuMessageCircle, LuFiles, LuStickyNote, LuSettings].map((Icon, i) => (
               <span
                 key={i}

@@ -42,7 +42,7 @@ export function AppWindow({ tab, title, children }: { tab: TabId; title: string;
     >
       <div className="flex h-8 shrink-0 items-center justify-between border-b pl-3" style={{ background: C.chrome, borderColor: C.border }}>
         <div className="flex items-center gap-2 text-[11px]" style={{ color: C.muted }}>
-          <Image src="/work/megatel-mark.png" alt="" width={18} height={13} />
+          <Image src="/work/megatel-mark.png" alt="" width={18} height={13} style={{ width: 18, height: 13 }} className="shrink-0 max-w-none" />
           <span className="font-semibold" style={{ color: C.text }}>MegaTel</span>
           <span style={{ color: C.faint }}>/</span>
           <span className="relative inline-flex h-4 w-40 overflow-hidden">
