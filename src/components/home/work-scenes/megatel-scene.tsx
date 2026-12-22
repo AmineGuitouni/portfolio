@@ -77,7 +77,7 @@ export default function MegaTelScene() {
             <div className="flex items-center justify-between text-[8px]" style={{ color: C.muted }}>
               <span className="font-semibold uppercase tracking-[0.14em]">Overview</span>
               <span className="flex items-center gap-1 rounded-full border bg-white px-1.5 py-0.5 font-semibold" style={{ borderColor: C.border }}>
-                <motion.span className="size-1.5 rounded-full bg-red-500" animate={{ opacity: [1, 0.25, 1] }} transition={{ duration: 1.2, repeat: Infinity }} />
+                <span className="size-1.5 rounded-full bg-red-500" style={{ animation: "loop-blink 1.2s ease-in-out infinite" }} />
                 <span style={{ color: C.text }}>LIVE</span> · screen & audio streamed
               </span>
             </div>
@@ -211,20 +211,22 @@ export default function MegaTelScene() {
         {/* Floating overlay timer bubble (features/overlay/components/Bubble.tsx) */}
         <motion.div
           className="absolute bottom-2.5 right-3 flex size-[46px] items-center justify-center rounded-full border-2 border-emerald-500 bg-emerald-600 text-white shadow-[0_8px_22px_rgba(67,42,23,0.25)]"
-          animate={{ y: [0, -3, 0], boxShadow: inCall ? "0 0 0 4px rgba(165,180,252,0.8), 0 8px 22px rgba(67,42,23,0.25)" : "0 0 0 0px rgba(165,180,252,0), 0 8px 22px rgba(67,42,23,0.25)" }}
-          transition={{ y: { duration: 3, repeat: Infinity, ease: "easeInOut" }, boxShadow: { duration: 0.3 } }}
+          style={{ animation: "loop-bob 3s ease-in-out infinite" }}
+          initial={false}
+          animate={{ boxShadow: inCall ? "0 0 0 4px rgba(165,180,252,0.8), 0 8px 22px rgba(67,42,23,0.25)" : "0 0 0 0px rgba(165,180,252,0), 0 8px 22px rgba(67,42,23,0.25)" }}
+          transition={{ duration: 0.3 }}
         >
           <span className="text-[9px] font-black tabular-nums">{`${Math.floor(worked / 3600)}:${String(Math.floor((worked % 3600) / 60)).padStart(2, "0")}`}</span>
           <AnimatePresence>
             {inCall && (
               <motion.span
                 className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-indigo-500 ring-2 ring-white/60"
-                initial={{ scale: 0 }}
-                animate={{ scale: [1, 1.15, 1] }}
-                exit={{ scale: 0 }}
-                transition={{ scale: { duration: 1, repeat: Infinity } }}
+                initial={{ scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.6, opacity: 0 }}
+                transition={{ type: "spring", duration: 0.4, bounce: 0.25 }}
               >
-                <FiPhoneCall className="size-2 text-white" />
+                <FiPhoneCall className="size-2 text-white" style={{ "--y": "-1px", animation: "loop-bob 0.6s ease-in-out infinite" } as React.CSSProperties} />
               </motion.span>
             )}
           </AnimatePresence>
@@ -247,15 +249,10 @@ export default function MegaTelScene() {
               <p className="mt-0.5" style={{ color: C.text }}>Great pace today — keep it up!</p>
               <div className="mt-1 flex h-3 items-center gap-[2px]">
                 <FaPlay className="mr-1 size-1.5" style={{ color: C.action }} />
-                {Array.from({ length: 22 }).map((_, i) => (
-                  <motion.span
-                    key={i}
-                    className="w-[2px] rounded-full"
-                    style={{ background: C.highlight }}
-                    animate={{ height: [2, 3 + ((i * 7) % 9), 2] }}
-                    transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.04 }}
-                  />
-                ))}
+                {Array.from({ length: 22 }).map((_, i) => {
+                  const height = 3 + ((i * 7) % 9);
+                  return <span key={i} className="w-[2px] rounded-full" style={{ "--low": 2 / height, height, background: C.highlight, animation: `loop-bar 0.8s ease-in-out ${i * 0.04}s infinite` } as React.CSSProperties} />;
+                })}
                 <span className="ml-1 text-[6.5px]" style={{ color: C.muted }}>voice note</span>
               </div>
             </motion.div>

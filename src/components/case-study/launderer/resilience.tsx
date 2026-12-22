@@ -308,7 +308,7 @@ export default function Resilience() {
                 <button
                   type="button"
                   onClick={togglePower}
-                  className={`flex flex-col items-start gap-3 rounded-2xl border p-4 text-left text-[13px] font-medium transition-colors ${sim.k1 ? "border-white/10 bg-white/[0.04] hover:bg-white/[0.08]" : "border-rose-400/40 bg-rose-500/10"}`}
+                  className={`flex flex-col items-start gap-3 rounded-2xl border p-4 text-left text-[13px] font-medium press ${sim.k1 ? "border-white/10 bg-white/[0.04] hover:bg-white/[0.08]" : "border-rose-400/40 bg-rose-500/10"}`}
                 >
                   {sim.k1 ? <LuPower className="size-5 text-rose-300" /> : <LuPlug className="size-5 text-emerald-300" />}
                   {sim.k1 ? "Pull the plug on kiosk 1" : "Plug kiosk 1 back in"}
@@ -316,7 +316,7 @@ export default function Resilience() {
                 <button
                   type="button"
                   onClick={toggleNet}
-                  className={`flex flex-col items-start gap-3 rounded-2xl border p-4 text-left text-[13px] font-medium transition-colors ${sim.net ? "border-white/10 bg-white/[0.04] hover:bg-white/[0.08]" : "border-amber-400/40 bg-amber-500/10"}`}
+                  className={`flex flex-col items-start gap-3 rounded-2xl border p-4 text-left text-[13px] font-medium press ${sim.net ? "border-white/10 bg-white/[0.04] hover:bg-white/[0.08]" : "border-amber-400/40 bg-amber-500/10"}`}
                 >
                   {sim.net ? <LuWifiOff className="size-5 text-amber-300" /> : <LuWifi className="size-5 text-emerald-300" />}
                   {sim.net ? "Cut the internet" : "Reconnect"}

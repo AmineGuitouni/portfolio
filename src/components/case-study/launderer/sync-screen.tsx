@@ -32,13 +32,14 @@ function Flight({ show, color }: { show: boolean; color: string }) {
         [0, 1, 2, 3].map((i) => (
           <motion.span
             key={i}
-            className="absolute top-[3px] size-2 rounded-full"
-            style={{ background: color }}
-            initial={{ left: "0%", opacity: 0 }}
-            animate={{ left: "100%", opacity: [0, 1, 1, 0] }}
+            className="absolute inset-x-0 top-[3px]"
+            initial={{ x: "0%", opacity: 0 }}
+            animate={{ x: "100%", opacity: [0, 1, 1, 0] }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.7, delay: i * 0.08, ease: "easeInOut" }}
-          />
+          >
+            <span className="block size-2 rounded-full" style={{ background: color }} />
+          </motion.span>
         ))}
     </AnimatePresence>
   );

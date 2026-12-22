@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { EASE, SectionHeading, serif, usePrefersReducedMotion } from "./shared";
-import { TechIcon, techIcon } from "@/components/tech-icons";
+import { EASE, SectionHeading, serif } from "./shared";
+import { TechIcon } from "@/components/tech-icons";
 import { stack } from "@/data/portfolio";
 
 const PLATE = 200; // side of one layer, before the isometric tilt
@@ -15,18 +15,12 @@ const LIFT = 58; // how far the layers above the selected one rise to uncover it
  * everything above it out of the way, so the layer you are reading about is the one exposed.
  */
 function LayerStack({ active, onSelect }: { active: number; onSelect: (index: number) => void }) {
-  const reduced = usePrefersReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
   const count = stack.length;
 
   return (
     <div className="relative h-[430px] w-[300px] shrink-0 [perspective:1600px]" aria-hidden>
-      <motion.div
-        className="absolute left-1/2 top-[57%] [transform-style:preserve-3d]"
-        style={{ rotateX: 57, rotateZ: -45 }}
-        animate={reduced ? undefined : { z: [0, 7, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      >
+      <div className="absolute left-1/2 top-[57%] [transform-style:preserve-3d]" style={{ transform: "rotateX(57deg) rotateZ(-45deg)", animation: "loop-hover 6s ease-in-out infinite" }}>
         {/* Soft shadow on the ground under the stack */}
         <div className="absolute rounded-[34px] bg-black/25 blur-2xl" style={{ width: PLATE, height: PLATE, left: -PLATE / 2, top: -PLATE / 2, transform: "translateZ(-46px)" }} />
 
@@ -62,16 +56,15 @@ function LayerStack({ active, onSelect }: { active: number; onSelect: (index: nu
                   {String(i + 1).padStart(2, "0")} {group.title}
                 </span>
                 <span className="absolute bottom-4 left-4 flex gap-2">
-                  {icons.map((item) => {
-                    const Icon = techIcon(item.name);
-                    return Icon ? <Icon key={item.name} className={`size-5 ${selected ? "text-white" : "text-[#B9B5AA]"}`} /> : null;
-                  })}
+                  {icons.map((item) => (
+                    <TechIcon key={item.name} name={item.name} className={`size-5 ${selected ? "text-white" : "text-[#B9B5AA]"}`} />
+                  ))}
                 </span>
               </button>
             </motion.div>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -99,7 +92,7 @@ export default function Toolbox() {
                   role="tab"
                   aria-selected={tab === g.id}
                   onClick={() => setTab(g.id)}
-                  className={`relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors ${tab === g.id ? "text-[#111]" : "text-[#8A8A85] hover:text-[#111]"}`}
+                  className={`relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium press ${tab === g.id ? "text-[#111]" : "text-[#8A8A85] hover:text-[#111]"}`}
                 >
                   {tab === g.id && <motion.span layoutId="d5-layer" className="absolute inset-0 rounded-xl bg-[#F3F2EE]" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
                   <span className={`relative font-mono text-[10px] ${tab === g.id ? "text-[#FF6A3D]" : ""}`}>{String(i + 1).padStart(2, "0")}</span>

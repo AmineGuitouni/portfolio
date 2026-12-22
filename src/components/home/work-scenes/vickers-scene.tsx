@@ -170,8 +170,8 @@ export default function VickersScene() {
               className="absolute top-[150px] flex items-center gap-1 rounded border px-1.5 py-1 font-mono text-[6.5px]"
               style={{ borderColor: C.border, background: C.panel }}
               initial={false}
-              animate={inputSent ? { x: [0, 92, 104], opacity: [1, 1, 0], scale: [1, 0.9, 0.7] } : { x: 0, opacity: t >= 1.1 ? 1 : 0, scale: 1 }}
-              transition={{ duration: 0.6, ease: "easeIn" }}
+              animate={inputSent ? { x: 104, opacity: 0, scale: 0.7 } : { x: 0, opacity: t >= 1.1 ? 1 : 0, scale: 1 }}
+              transition={{ duration: 0.6, ease: [0.77, 0, 0.175, 1], opacity: inputSent ? { duration: 0.15, delay: 0.4 } : { duration: 0.3 } }}
             >
               <span className="size-3 rounded-sm bg-[linear-gradient(135deg,#9a9d96,#3a3d38)]" /> 1×256×256
             </motion.div>
@@ -275,7 +275,7 @@ export default function VickersScene() {
                 {mask.map(([x, y], i) =>
                   cornersShown[i] ? (
                     <g key={i}>
-                      <motion.circle cx={x} cy={y} r="3.2" fill={C.lime} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 400, damping: 14 }} />
+                      <motion.circle cx={x} cy={y} r="3.2" fill={C.lime} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 400, damping: 16, opacity: { duration: 0.1 } }} />
                       <motion.circle cx={x} cy={y} r="3.2" fill="none" stroke={C.lime} initial={{ r: 3.2, opacity: 0.9 }} animate={{ r: 11, opacity: 0 }} transition={{ duration: 0.7 }} />
                     </g>
                   ) : null,

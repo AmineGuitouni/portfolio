@@ -2,6 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useInView } from "motion/react";
+import { EASE } from "./shared";
+
+/** Whether a demo is on screen, so its timers can stop while nobody is looking. */
+function useLive() {
+  const ref = useRef<HTMLDivElement>(null);
+  return { ref, live: useInView(ref, { margin: "10% 0px" }) };
+}
 
 /* ───────────────────────── megashop: realtime pipeline ───────────────────────── */
 
@@ -13,31 +20,35 @@ const CHAT = [
 ];
 
 export function RealtimeTile() {
+  const { ref, live } = useLive();
   const [count, setCount] = useState(1);
   const [typing, setTyping] = useState(false);
   useEffect(() => {
+    if (!live) return;
+    let reply: ReturnType<typeof setTimeout>;
     const id = setInterval(() => {
       setTyping(true);
-      setTimeout(() => {
+      reply = setTimeout(() => {
         setTyping(false);
         setCount((c) => (c >= CHAT.length ? 1 : c + 1));
       }, 900);
     }, 2600);
-    return () => clearInterval(id);
-  }, []);
+    return () => {
+      clearInterval(id);
+      clearTimeout(reply);
+      setTyping(false);
+    };
+  }, [live]);
 
   const nodes = ["Shop", "Postgres", "Rust · Axum", "Browser"];
   return (
-    <div className="flex h-full flex-col gap-4">
+    <div ref={ref} className="flex h-full flex-col gap-4">
       <div className="relative flex items-center justify-between">
         <div className="absolute inset-x-6 top-1/2 h-px -translate-y-1/2 bg-[repeating-linear-gradient(90deg,#CFCBC2_0_6px,transparent_6px_12px)]" />
         {[0, 1, 2].map((i) => (
-          <motion.span
-            key={i}
-            className="absolute top-1/2 size-2 -translate-y-1/2 rounded-full bg-[#00B37E] shadow-[0_0_10px_#00B37E]"
-            animate={{ left: ["6%", "94%"] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut", delay: i * 0.6 }}
-          />
+          <span key={i} className="absolute left-[6%] top-1/2 h-0 w-[88%]" style={{ animation: `loop-across 1.8s ease-in-out ${i * 0.6}s infinite` }}>
+            <span className="absolute -top-1 left-0 size-2 rounded-full bg-[#00B37E] shadow-[0_0_10px_#00B37E]" />
+          </span>
         ))}
         {nodes.map((n) => (
           <span key={n} className="relative rounded-full border border-[#E7E5DF] bg-white px-2.5 py-1 text-[11px] font-medium shadow-sm">
@@ -72,7 +83,7 @@ export function RealtimeTile() {
             {typing && (
               <div className="flex w-fit gap-1 rounded-full bg-white px-2.5 py-1.5">
                 {[0, 1, 2].map((i) => (
-                  <motion.span key={i} className="size-1.5 rounded-full bg-[#8A8A85]" animate={{ y: [0, -3, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.12 }} />
+                  <span key={i} className="size-1.5 rounded-full bg-[#8A8A85]" style={{ animation: `loop-bob 0.6s ease-in-out ${i * 0.12}s infinite` }} />
                 ))}
               </div>
             )}
@@ -86,21 +97,23 @@ export function RealtimeTile() {
 /* ───────────────────────── megatel: live supervision ───────────────────────── */
 
 export function StreamTile() {
+  const { ref, live } = useLive();
   const [secs, setSecs] = useState(0);
   useEffect(() => {
+    if (!live) return;
     const id = setInterval(() => setSecs((s) => s + 1), 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [live]);
   const mm = String(Math.floor(secs / 60)).padStart(2, "0");
   const ss = String(secs % 60).padStart(2, "0");
   return (
-    <div className="flex h-full flex-col gap-3">
+    <div ref={ref} className="flex h-full flex-col gap-3">
       <div className="relative flex-1 overflow-hidden rounded-xl bg-[#14141A] p-3">
         <div className="flex items-center justify-between text-[11px] text-white/70">
           <span className="flex items-center gap-1.5 rounded bg-[#FF3B30] px-1.5 py-0.5 font-semibold text-white">
-            <motion.span className="size-1.5 rounded-full bg-white" animate={{ opacity: [1, 0.2, 1] }} transition={{ duration: 1.2, repeat: Infinity }} /> LIVE
+            <span className="size-1.5 rounded-full bg-white" style={{ animation: "loop-blink 1.2s ease-in-out infinite" }} /> LIVE
           </span>
-          <span className="font-mono">{mm}:{ss} · 1080p · 84 ms</span>
+          <span className="font-mono tabular-nums">{mm}:{ss} · 1080p · 84 ms</span>
         </div>
         <div className="mt-3 grid grid-cols-[1fr_2fr] gap-2">
           <div className="space-y-1.5">
@@ -115,21 +128,16 @@ export function StreamTile() {
             <div className="h-6 w-full rounded bg-white/5" />
           </div>
         </div>
-        <motion.div
-          className="absolute size-3"
-          animate={{ left: ["55%", "72%", "62%", "80%", "55%"], top: ["55%", "40%", "70%", "50%", "55%"] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        >
+        <div className="absolute inset-0" style={{ animation: "loop-wander 6s ease-in-out infinite", transform: "translate(55%, 55%)" }}>
           <svg viewBox="0 0 12 12" className="size-3 drop-shadow"><path d="M1 1 L11 6 L6 7 L4 11 Z" fill="white" stroke="#111" strokeWidth="0.8" /></svg>
-        </motion.div>
+        </div>
       </div>
       <div className="flex h-9 items-center gap-[3px]">
         {Array.from({ length: 48 }).map((_, i) => (
-          <motion.span
+          <span
             key={i}
-            className="w-full rounded-full bg-[#FF5B1F]"
-            animate={{ height: ["15%", `${30 + ((i * 37) % 70)}%`, "20%", `${20 + ((i * 53) % 80)}%`, "15%"] }}
-            transition={{ duration: 1.4 + (i % 5) * 0.15, repeat: Infinity, ease: "easeInOut" }}
+            className="h-full w-full rounded-[2px] bg-[#FF5B1F]"
+            style={{ "--a": 0.3 + ((i * 37) % 70) / 100, "--b": 0.2 + ((i * 53) % 80) / 100, animation: `loop-wave ${1.4 + (i % 5) * 0.15}s ease-in-out infinite`, transform: "scaleY(0.4)" } as React.CSSProperties}
           />
         ))}
       </div>
@@ -141,19 +149,21 @@ export function StreamTile() {
 /* ───────────────────────── launderer: AI assistant with tool calls ───────────────────────── */
 
 export function AssistantTile() {
+  const { ref, live } = useLive();
   const [step, setStep] = useState(0);
   useEffect(() => {
+    if (!live) return;
     const durations = [900, 1300, 1400, 3200];
     const id = setTimeout(() => setStep((s) => (s + 1) % 4), durations[step]);
     return () => clearTimeout(id);
-  }, [step]);
+  }, [step, live]);
 
   // Every step is always rendered and only faded in, so the tile reserves its final height
   // up front instead of growing as the conversation plays out.
   const reveal = (shown: boolean) => ({ opacity: shown ? 1 : 0, y: shown ? 0 : 8 });
 
   return (
-    <div className="flex h-full flex-col justify-end gap-2 text-[12px]">
+    <div ref={ref} className="flex h-full flex-col justify-end gap-2 text-[12px]">
       <div className="self-end rounded-2xl rounded-br-sm bg-[#111] px-3 py-2 text-white">Which stores dropped revenue this week?</div>
       <motion.div
         initial={false}
@@ -162,7 +172,7 @@ export function AssistantTile() {
         className="flex w-fit items-center gap-2 rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-1.5 font-mono text-[11px]"
       >
         {step <= 1 ? (
-          <motion.span className="size-3 rounded-full border-2 border-[#2E6BFF] border-t-transparent" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }} />
+          <span className="size-3 rounded-full border-2 border-[#2E6BFF] border-t-transparent" style={{ animation: "loop-spin 0.7s linear infinite" }} />
         ) : (
           <span className="text-[#00B37E]">✓</span>
         )}
@@ -176,7 +186,7 @@ export function AssistantTile() {
             <div key={n as string} className="flex items-center gap-2">
               <span className="w-28 truncate">{n}</span>
               <span className="h-1.5 flex-1 rounded-full bg-white">
-                <motion.span className="block h-full rounded-full bg-[#2E6BFF]" initial={false} animate={{ width: step >= 2 ? `${w}%` : "0%" }} transition={{ duration: 0.8 }} />
+                <motion.span className="block h-full origin-left rounded-full bg-[#2E6BFF]" style={{ width: `${w}%` }} initial={false} animate={{ scaleX: step >= 2 ? 1 : 0 }} transition={{ duration: 0.8, ease: EASE }} />
               </span>
               <span className="w-10 text-right font-mono text-[#FF3B30]">{d}</span>
             </div>
@@ -201,8 +211,10 @@ type MachineState = "free" | "wash" | "dry" | "done";
 const STATE_STYLE: Record<MachineState, string> = { free: "#D9D6CC", wash: "#2E6BFF", dry: "#FF9F1C", done: "#00B37E" };
 
 export function MachinesTile() {
+  const { ref, live } = useLive();
   const [states, setStates] = useState<MachineState[]>(["wash", "free", "dry", "done", "wash", "wash", "free", "dry", "wash"]);
   useEffect(() => {
+    if (!live) return;
     const order: MachineState[] = ["free", "wash", "dry", "done"];
     const id = setInterval(() => {
       setStates((s) => {
@@ -213,20 +225,15 @@ export function MachinesTile() {
       });
     }, 900);
     return () => clearInterval(id);
-  }, []);
+  }, [live]);
   return (
-    <div className="flex h-full flex-col justify-between gap-3">
+    <div ref={ref} className="flex h-full flex-col justify-between gap-3">
       <div className="grid grid-cols-3 gap-2">
         {states.map((s, i) => (
           <div key={i} className="flex aspect-square flex-col items-center justify-center rounded-lg border border-[#E7E5DF] bg-white">
             <div className="relative size-8 rounded-full border-2 transition-colors duration-500" style={{ borderColor: STATE_STYLE[s] }}>
               {(s === "wash" || s === "dry") && (
-                <motion.span
-                  className="absolute inset-1 rounded-full border-2 border-dashed"
-                  style={{ borderColor: STATE_STYLE[s] }}
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: s === "wash" ? 1 : 2, repeat: Infinity, ease: "linear" }}
-                />
+                <span className="absolute inset-1 rounded-full border-2 border-dashed" style={{ borderColor: STATE_STYLE[s], animation: `loop-spin ${s === "wash" ? 1 : 2}s linear infinite` }} />
               )}
               {s === "done" && <span className="absolute inset-0 flex items-center justify-center text-xs text-[#00B37E]">✓</span>}
             </div>
@@ -244,19 +251,27 @@ export function MachinesTile() {
 
 /* ───────────────────────── count-up ───────────────────────── */
 
+/** Counts up the first time it is seen. An invisible copy of the final number holds the width, so nothing beside it moves. */
 export function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const final = to.toLocaleString("en-US") + suffix;
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   useEffect(() => {
     if (!inView) return;
     const c = animate(0, to, {
       duration: 1.8,
-      ease: [0.16, 1, 0.3, 1],
+      ease: EASE,
       onUpdate: (v) => {
         if (ref.current) ref.current.textContent = Math.round(v).toLocaleString("en-US") + suffix;
       },
     });
     return () => c.stop();
   }, [inView, to, suffix]);
-  return <span ref={ref}>0{suffix}</span>;
+  return (
+    <span className="inline-grid tabular-nums [&>*]:[grid-area:1/1]">
+      <span className="invisible" aria-hidden>{final}</span>
+      <span ref={ref} aria-hidden>0{suffix}</span>
+      <span className="sr-only">{final}</span>
+    </span>
+  );
 }

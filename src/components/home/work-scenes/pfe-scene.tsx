@@ -111,11 +111,9 @@ export default function PfeScene() {
           <div className="absolute inset-x-3 top-2.5 flex items-center justify-between">
             <span className="relative flex items-center gap-1.5 overflow-hidden rounded-full px-2.5 py-1 text-[7.5px] font-bold text-[#3a2a06] shadow-[0_0_18px_rgba(246,210,122,0.35)]" style={{ background: GOLD }}>
               <LuTrophy className="size-3" /> Best PFE Project · Ranked 1st · ISIMA 2025
-              <motion.span
-                className="absolute inset-y-0 w-8 -skew-x-12 bg-white/60 blur-[2px]"
-                animate={{ left: ["-20%", "120%"] }}
-                transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 1.4, ease: "easeInOut" }}
-              />
+              <span className="absolute inset-0" style={{ animation: "loop-sheen 4.5s ease-in-out infinite", transform: "translateX(-3rem)" }}>
+                <span className="absolute inset-y-0 left-0 w-8 -skew-x-12 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+              </span>
             </span>
             <span className="flex items-center gap-1 rounded-full border px-2 py-0.5 text-[6.5px]" style={{ borderColor: C.border }}>
               <LuLock className="size-2.5" style={{ color: C.accent }} /> tenant: <strong>acme</strong> · role: Admin
@@ -143,9 +141,16 @@ export default function PfeScene() {
                   ) : (
                     <span className="flex h-3 items-center gap-[2px]">
                       <LuMic className="mr-1 size-2.5" />
-                      {Array.from({ length: 18 }).map((_, i) => (
-                        <motion.span key={i} className="w-[2px] rounded-full" style={{ background: C.bg }} animate={listening ? { height: [2, 3 + ((i * 5) % 8), 2] } : { height: 2 }} transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.04 }} />
-                      ))}
+                      {Array.from({ length: 18 }).map((_, i) => {
+                        const height = 3 + ((i * 5) % 8);
+                        return (
+                          <span
+                            key={i}
+                            className="w-[2px] rounded-full"
+                            style={{ "--low": 2 / height, height, background: C.bg, transform: `scaleY(${2 / height})`, animation: listening ? `loop-bar 0.6s ease-in-out ${i * 0.04}s infinite` : undefined } as React.CSSProperties}
+                          />
+                        );
+                      })}
                     </span>
                   )}
                 </motion.div>
@@ -171,7 +176,7 @@ export default function PfeScene() {
             <div className="m-2 mt-1 flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-[6.5px]" style={{ borderColor: C.border, color: "rgba(138,176,224,0.6)" }}>
               <span className="flex-1">{listening ? "Listening…" : "Ask the agent anything…"}</span>
               <span className="relative flex size-4 items-center justify-center rounded-full" style={{ background: listening ? C.accent : "rgba(138,176,224,0.15)", color: listening ? C.bg : C.light }}>
-                {listening && <motion.span className="absolute inset-0 rounded-full" style={{ border: `1px solid ${C.accent}` }} animate={{ scale: [1, 1.8], opacity: [0.8, 0] }} transition={{ duration: 1, repeat: Infinity }} />}
+                {listening && <span className="absolute inset-0 rounded-full" style={{ "--to": 1.8, border: `1px solid ${C.accent}`, animation: "loop-ring 1s ease-out infinite" } as React.CSSProperties} />}
                 <LuMic className="size-2.5" />
               </span>
             </div>
@@ -216,11 +221,11 @@ export default function PfeScene() {
             t >= m.at + 0.3 ? (
               <motion.span
                 key={`s-${m.person}${m.task}`}
-                className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-1.5 py-0.5 font-mono text-[7px] font-bold"
-                style={{ left: (PX + PW + TX) / 2, top: (personY(m.person) + taskY(m.task)) / 2, background: C.bg, color: C.accent, border: `1px solid ${C.accent}` }}
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 380, damping: 16 }}
+                className="absolute rounded-full px-1.5 py-0.5 font-mono text-[7px] font-bold"
+                style={{ x: "-50%", y: "-50%", left: (PX + PW + TX) / 2, top: (personY(m.person) + taskY(m.task)) / 2, background: C.bg, color: C.accent, border: `1px solid ${C.accent}` }}
+                initial={{ scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 380, damping: 18, opacity: { duration: 0.12 } }}
               >
                 {m.score}%
               </motion.span>
@@ -242,7 +247,7 @@ export default function PfeScene() {
                         <span className="block font-semibold">cv_{p.id}.pdf</span>
                         <span style={{ color: "rgba(138,176,224,0.6)" }}>{scanning ? "extracting…" : "uploaded"}</span>
                       </span>
-                      {scanning && <motion.span className="absolute inset-x-0 h-4 bg-gradient-to-b from-transparent via-[#7dd5de55] to-transparent" animate={{ top: [-16, PH] }} transition={{ duration: 0.7, repeat: Infinity, ease: "linear" }} />}
+                      {scanning && <span className="absolute inset-0" style={{ animation: "loop-down 0.7s linear infinite" }}><span className="absolute inset-x-0 -top-4 h-4 bg-gradient-to-b from-transparent via-[#7dd5de55] to-transparent" /></span>}
                     </motion.div>
                   ) : (
                     <motion.div key="profile" className="h-full p-1.5" initial={{ opacity: 0, rotateX: -90 }} animate={{ opacity: 1, rotateX: 0 }} transition={{ duration: 0.3 }}>
@@ -251,7 +256,7 @@ export default function PfeScene() {
                         <span className="whitespace-nowrap text-[7px] font-semibold" style={{ color: "#e6f1ff" }}>{p.name}</span>
                         <span className="min-w-0 truncate text-[6px]" style={{ color: "rgba(138,176,224,0.6)" }}>{p.role}</span>
                         {emailed && (
-                          <motion.span className="ml-auto" initial={{ scale: 0, y: -6 }} animate={{ scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 400, damping: 14 }}>
+                          <motion.span className="ml-auto" initial={{ scale: 0.6, opacity: 0, y: -6 }} animate={{ scale: 1, opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 400, damping: 14 }}>
                             <LuMail className="size-2.5" style={{ color: C.accent }} />
                           </motion.span>
                         )}

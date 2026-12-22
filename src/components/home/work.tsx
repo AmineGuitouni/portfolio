@@ -160,7 +160,7 @@ function Card({ project, index, cover, buried }: { project: Project; index: numb
               {project.caseStudy && (
                 <Link
                   href={`/work/${project.slug}`}
-                  className="group/link inline-flex items-center gap-2 rounded-full bg-[#FF6A3D] py-1.5 pl-4 pr-1.5 text-sm font-medium text-white transition-transform hover:scale-[1.03]"
+                  className="group/link inline-flex items-center gap-2 rounded-full bg-[#FF6A3D] py-1.5 pl-4 pr-1.5 text-sm font-medium text-white press hover:scale-[1.03]"
                 >
                   Case study
                   <span className="flex size-6 items-center justify-center rounded-full bg-white/20 transition-transform group-hover/link:translate-x-0.5">→</span>
@@ -171,7 +171,7 @@ function Card({ project, index, cover, buried }: { project: Project; index: numb
                   href={primary.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/link inline-flex items-center gap-2 rounded-full bg-[#111] py-1.5 pl-4 pr-1.5 text-sm font-medium text-white transition-transform hover:scale-[1.03]"
+                  className="group/link inline-flex items-center gap-2 rounded-full bg-[#111] py-1.5 pl-4 pr-1.5 text-sm font-medium text-white press hover:scale-[1.03]"
                 >
                   {primary.label}
                   <span className="flex size-6 items-center justify-center rounded-full bg-white/15 transition-transform group-hover/link:-rotate-45">→</span>
@@ -201,7 +201,7 @@ export default function Work() {
   return (
     <section id="work" className="px-4 py-24 md:px-8">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="04" label="Work" aside="Platforms that run real businesses, an award-winning AI product, a chess engine written from scratch and a vision model I trained myself.">
+        <SectionHeading index="05" label="Work" aside="Platforms that run real businesses, an award-winning AI product, a chess engine written from scratch and a vision model I trained myself.">
           Selected <span className={serif}>work.</span>
         </SectionHeading>
 
@@ -209,6 +209,7 @@ export default function Work() {
           {projects.map((project, i) => (
             <motion.li
               key={project.slug}
+              data-sleep
               ref={(el) => {
                 items.current[i] = el;
               }}
@@ -240,7 +241,7 @@ export default function Work() {
 
         <div className="mt-8 grid gap-2 sm:grid-cols-2">
           {moreWork.map((w) => (
-            <a key={w.name} href={w.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white px-4 py-3 transition-colors hover:border-black/20">
+            <a key={w.name} href={w.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white px-4 py-3 press [--press:0.985] hover:border-black/20">
               <span className="min-w-0">
                 <span className="font-medium">{w.name}</span>
                 <span className="ml-2 text-sm text-[#8A8A85]">{w.note}</span>

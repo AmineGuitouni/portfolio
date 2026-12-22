@@ -103,7 +103,7 @@ export function ReaderScreen({ active }: { active: boolean }) {
             type="button"
             onClick={onTap}
             disabled={!(phase === "idle" || phase === "running")}
-            className="rounded-full px-4 py-2 text-[12px] font-semibold text-white transition-transform hover:scale-[1.03] active:scale-95 disabled:opacity-40"
+            className="rounded-full px-4 py-2 text-[12px] font-semibold text-white press hover:scale-[1.03] active:scale-95 disabled:opacity-40"
             style={{ background: ACCENT }}
           >
             {phase === "running" ? "Tap again" : "Tap card"}
@@ -112,7 +112,7 @@ export function ReaderScreen({ active }: { active: boolean }) {
             type="button"
             aria-label="Reset the washer"
             onClick={() => setManual({ tap: null, again: null })}
-            className="flex size-8 items-center justify-center rounded-full border border-black/10 bg-white text-[#55554F] transition-transform hover:scale-105"
+            className="flex size-8 items-center justify-center rounded-full border border-black/10 bg-white text-[#55554F] press hover:scale-105"
           >
             <LuRotateCcw className="size-3.5" />
           </button>
@@ -131,7 +131,7 @@ export function ReaderScreen({ active }: { active: boolean }) {
         </div>
         <div className="relative mx-auto mt-5 size-[196px] rounded-full border-[12px] border-[#E4E3DE] bg-[#F7F7F4]">
           <div className="absolute inset-2 overflow-hidden rounded-full bg-gradient-to-b from-[#eef3ff] to-[#dbe6ff]">
-            <motion.div className="absolute inset-x-0 bottom-0 bg-[#2E6BFF]/25" animate={{ height: running ? "42%" : "0%" }} transition={{ duration: 1.6, ease: EASE }} />
+            <motion.div className="absolute inset-x-0 bottom-0 h-[42%] origin-bottom bg-[#2E6BFF]/25" initial={false} animate={{ scaleY: running ? 1 : 0 }} transition={{ duration: 1.6, ease: EASE }} />
             <motion.div className="absolute inset-0" animate={running ? { rotate: 360 } : { rotate: 0 }} transition={running ? { duration: 1.4, repeat: Infinity, ease: "linear" } : { duration: 0.6 }}>
               {[0, 120, 240].map((deg) => (
                 <span key={deg} className="absolute top-1 h-7 w-3 rounded-full bg-[#2E6BFF]/30" style={{ left: "calc(50% - 6px)", transform: `rotate(${deg}deg)`, transformOrigin: "50% 74px" }} />

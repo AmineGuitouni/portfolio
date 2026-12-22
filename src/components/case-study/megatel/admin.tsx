@@ -100,7 +100,7 @@ function Builder({ active }: { active: boolean }) {
         <button
           type="button"
           onClick={() => setPublished(draft ? 4 : 3)}
-          className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[#111] px-3.5 py-1.5 font-medium text-white transition-transform hover:scale-[1.03]"
+          className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[#111] px-3.5 py-1.5 font-medium text-white press hover:scale-[1.03]"
         >
           {draft ? "Publish v4" : <><LuRotateCcw className="size-3" /> Reset</>}
         </button>
@@ -153,11 +153,11 @@ function Assistant({ active }: { active: boolean }) {
             <AnimatePresence mode="wait" initial={false}>
               {decision === "pending" || decision === "working" ? (
                 <motion.div key="ask" className="flex gap-2" exit={{ opacity: 0 }}>
-                  <button type="button" onClick={() => setDecision("working")} className="inline-flex items-center gap-1.5 rounded-full bg-[#111] px-3.5 py-1.5 text-[12px] font-medium text-white transition-transform hover:scale-[1.03]">
+                  <button type="button" onClick={() => setDecision("working")} className="inline-flex items-center gap-1.5 rounded-full bg-[#111] px-3.5 py-1.5 text-[12px] font-medium text-white press hover:scale-[1.03]">
                     {decision === "working" ? <motion.span className="size-3 rounded-full border-2 border-white/30 border-t-white" animate={{ rotate: 360 }} transition={{ duration: 0.7, repeat: Infinity, ease: "linear" }} /> : <LuCheck className="size-3.5" />}
                     Approve
                   </button>
-                  <button type="button" onClick={() => setDecision("rejected")} className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-3.5 py-1.5 text-[12px] font-medium text-[#55554F] transition-colors hover:border-black/30">
+                  <button type="button" onClick={() => setDecision("rejected")} className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-3.5 py-1.5 text-[12px] font-medium text-[#55554F] press hover:border-black/30">
                     <LuX className="size-3.5" /> Reject
                   </button>
                 </motion.div>

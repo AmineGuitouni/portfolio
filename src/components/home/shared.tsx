@@ -21,6 +21,36 @@ export function usePrefersReducedMotion() {
   return useSyncExternalStore(watchReducedMotion, () => window.matchMedia(REDUCED_MOTION).matches, () => false);
 }
 
+/**
+ * A soft cloud of colour drifting behind a section: a `size` px disc under a `blur` px blur, drawn
+ * as a gradient with the same falloff. A real blur filter that wide is slow to animate, above all
+ * in Safari. Position it by the disc; the falloff hangs outside that box.
+ */
+export function Glow({ color, size, blur, opacity, seconds, reverse = false, className = "" }: { color: string; size: number; blur: number; opacity: number; seconds: number; reverse?: boolean; className?: string }) {
+  const radius = size / 2;
+  const reach = radius + 2 * blur;
+  const centre = 1 - Math.exp(-(radius ** 2) / (2 * blur ** 2));
+  const falloff = (r: number) => 1 / (1 + Math.exp((r - radius) / (0.6 * blur)));
+  const stops = [0, 0.15, 0.3, 0.42, 0.54, 0.66, 0.78, 0.9].map((at) => {
+    const alpha = Math.round(((centre * falloff(at * reach)) / falloff(0)) * 1000) / 10;
+    return `color-mix(in srgb, ${color} ${alpha}%, transparent) ${at * 100}%`;
+  });
+  return (
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute ${className}`}
+      style={{
+        width: reach * 2,
+        height: reach * 2,
+        margin: -2 * blur,
+        opacity,
+        background: `radial-gradient(closest-side, ${stops.join(", ")}, transparent)`,
+        animation: `d5-blob ${seconds}s ease-in-out infinite${reverse ? " reverse" : ""}`,
+      }}
+    />
+  );
+}
+
 /** Small numbered label that sits above a section heading. */
 export function Eyebrow({
   index,

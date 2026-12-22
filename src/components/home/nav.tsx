@@ -7,6 +7,7 @@ const LINKS = [
   { id: "proof", label: "Proof" },
   { id: "toolbox", label: "Toolbox" },
   { id: "experience", label: "Experience" },
+  { id: "certifications", label: "Certificates" },
   { id: "work", label: "Work" },
 ];
 
@@ -52,14 +53,14 @@ export default function Nav() {
               key={link.id}
               href={`#${link.id}`}
               aria-current={active === link.id ? "location" : undefined}
-              className={`relative rounded-full px-3 py-1.5 transition-colors ${active === link.id ? "text-[#111]" : "text-[#55554F] hover:text-[#111]"}`}
+              className={`relative rounded-full px-3 py-1.5 press ${active === link.id ? "text-[#111]" : "text-[#55554F] hover:text-[#111]"}`}
             >
               {active === link.id && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-full bg-black/[0.06]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
               <span className="relative">{link.label}</span>
             </a>
           ))}
         </div>
-        <a href="#contact" className="rounded-full bg-[#111] px-4 py-2 text-sm font-medium text-white transition-transform hover:scale-[1.03]">Let’s talk</a>
+        <a href="#contact" className="rounded-full bg-[#111] px-4 py-2 text-sm font-medium text-white press hover:scale-[1.03]">Let’s talk</a>
         {/* Reading progress, drawn along the bottom edge of the bar. */}
         <motion.span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[#FF6A3D]" style={{ scaleX: progress }} />
       </nav>

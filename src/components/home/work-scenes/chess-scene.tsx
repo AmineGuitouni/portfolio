@@ -175,13 +175,14 @@ export default function ChessScene() {
                 return (
                   <motion.img
                     key={p.id}
+                    loading="lazy"
                     src={`/work/chess/${NAMES[p.type]}-${p.white ? "w" : "b"}.svg`}
                     alt=""
                     draggable={false}
-                    className="absolute z-[5] select-none"
+                    className="absolute left-0 top-0 z-[5] select-none"
                     style={{ width: SQ * 0.88, height: SQ * 0.88, margin: SQ * 0.06 }}
                     initial={false}
-                    animate={{ left: x, top: y }}
+                    animate={{ x, y }}
                     transition={{ type: "spring", stiffness: 170, damping: 22 }}
                   />
                 );
@@ -261,8 +262,8 @@ export default function ChessScene() {
                     </div>
                   </motion.dl>
                 ) : searching ? (
-                  <motion.p key="prog" className="text-[7.5px]" style={{ color: C.soft }} initial={{ opacity: 0 }} animate={{ opacity: [0.5, 1, 0.5] }} exit={{ opacity: 0, transition: { duration: 0.15 } }} transition={{ duration: 1.2, repeat: Infinity }}>
-                    Searching… alpha-beta · TT · quiescence
+                  <motion.p key="prog" className="text-[7.5px]" style={{ color: C.soft }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} transition={{ duration: 0.2 }}>
+                    <span style={{ "--low": 0.5, animation: "loop-blink 1.2s ease-in-out infinite" } as React.CSSProperties}>Searching… alpha-beta · TT · quiescence</span>
                   </motion.p>
                 ) : null}
               </AnimatePresence>

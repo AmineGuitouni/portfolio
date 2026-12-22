@@ -338,6 +338,46 @@ export const recognition = {
   projectSlug: "ai-business-platform",
 };
 
+export type Certification = {
+  id: string;
+  /** Short form for tight spots, like the hero pill */
+  short: string;
+  issuer: string;
+  level: string;
+  title: string;
+  /** Dates as printed on the certificate, YYYY-MM-DD. Leave `expires` out if it never does. */
+  issued: string;
+  expires?: string;
+  /** The issuer's own public page for this credential */
+  verifyUrl: string;
+  /** Badge artwork, square with a transparent background */
+  badge: string;
+  certificate: { src: string; width: number; height: number };
+  /** Issuer colour, and a darker shade of it that stays readable as text on white */
+  accent: string;
+  ink: string;
+};
+
+// In the order they were earned: add new ones at the end. Each takes the next free cell of the
+// honeycomb on the homepage, which grows a ring when it fills up, and the last one opens first.
+// Images go in public/certs/<id>/.
+export const certifications: Certification[] = [
+  {
+    id: "nvidia-ai-model-application-development",
+    short: "NVIDIA Certified",
+    issuer: "NVIDIA",
+    level: "Certified Associate",
+    title: "AI Model & Application Development",
+    issued: "2026-12-22",
+    expires: "2028-12-22",
+    verifyUrl: "https://credential.nvidia.com/c0d8c4d9-919a-4b79-a7ce-647031ee8691",
+    badge: "/certs/nvidia-ai-model-application-development/badge.png",
+    certificate: { src: "/certs/nvidia-ai-model-application-development/certificate.png", width: 2000, height: 1534 },
+    accent: "#76B900",
+    ink: "#466F00",
+  },
+];
+
 export type Experience = {
   id: string;
   company: string;

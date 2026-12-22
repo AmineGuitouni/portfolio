@@ -169,12 +169,10 @@ function Core({ live }: { live: MotionValue<number> }) {
   return (
     <div className="absolute" style={{ left: 420, top: 55, width: 200, height: 150 }}>
       <motion.div className="absolute -inset-5 rounded-[2rem] bg-[#3ECF8E]/25 blur-2xl" style={{ opacity: live }} />
-      <motion.span
-        className="absolute -inset-2 rounded-[1.6rem] border border-[#3ECF8E]"
-        style={{ opacity: live }}
-        animate={{ scale: [1, 1.06, 1], opacity: [0.6, 0, 0.6] }}
-        transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
-      />
+      {/* Two layers: the scroll position decides whether the pulse shows, the loop only pulses. */}
+      <motion.span className="absolute -inset-2" style={{ opacity: live }}>
+        <span className="absolute inset-0 rounded-[1.6rem] border border-[#3ECF8E]" style={{ "--to": 1.06, animation: "loop-ring 2.4s ease-out infinite" } as React.CSSProperties} />
+      </motion.span>
       <div className="relative flex h-full flex-col items-center justify-center rounded-3xl bg-[#111] text-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]">
         <SiSupabase className="size-7 text-[#3ECF8E]" />
         <p className="mt-2 text-[16px] font-semibold tracking-tight">Supabase</p>
@@ -266,7 +264,7 @@ export default function System() {
               </div>
               <ol className="hidden shrink-0 gap-2 pb-2 lg:flex">
                 {CAPTIONS.map((_, i) => (
-                  <li key={i} className={`h-1.5 rounded-full transition-all duration-500 ${i === caption ? "w-8 bg-[#FF6A3D]" : "w-1.5 bg-black/15"}`} />
+                  <li key={i} className={`h-1.5 rounded-full transition-[width,background-color] duration-500 ${i === caption ? "w-8 bg-[#FF6A3D]" : "w-1.5 bg-black/15"}`} />
                 ))}
               </ol>
             </div>

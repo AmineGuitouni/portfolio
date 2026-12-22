@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue } from "motion/react";
+import { motion, useMotionValue } from "motion/react";
 import { ChessTile } from "./chess/chess-tile";
 import { AssistantTile, CountUp, MachinesTile, RealtimeTile, StreamTile } from "./demo-tiles";
 import { EASE, SectionHeading, serif } from "./shared";
@@ -8,12 +8,12 @@ import ProjectGlyph from "@/components/project-glyph";
 import { languages, projects, stats } from "@/data/portfolio";
 
 function Tile({ className = "", title, tag, project, children, delay = 0 }: { className?: string; title: string; tag: string; project?: string; children: React.ReactNode; delay?: number }) {
-  const mx = useMotionValue(-200);
-  const my = useMotionValue(-200);
-  const glow = useMotionTemplate`radial-gradient(420px circle at ${mx}px ${my}px, rgba(255,106,61,0.10), transparent 60%)`;
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
   const p = projects.find((x) => x.slug === project);
   return (
     <motion.div
+      data-sleep
       className={`group relative flex flex-col overflow-hidden rounded-3xl border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_20px_40px_-24px_rgba(0,0,0,0.18)] ${className}`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -25,14 +25,15 @@ function Tile({ className = "", title, tag, project, children, delay = 0 }: { cl
         my.set(e.clientY - r.top);
       }}
     >
-      <motion.div className="pointer-events-none absolute inset-0" style={{ background: glow }} />
+      {/* A warm light under the cursor. It moves as one layer and fades out when the cursor leaves. */}
+      <motion.div aria-hidden className="pointer-events-none absolute -left-[250px] -top-[250px] size-[500px] bg-[radial-gradient(closest-side,rgba(255,106,61,0.10),transparent)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ x: mx, y: my }} />
       <div className="relative mb-4 flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#8A8A85]">{tag}</p>
           <h3 className="mt-1 text-lg font-semibold tracking-tight">{title}</h3>
         </div>
         {p && (p.links[0] ? (
-          <a href={p.links[0].href} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full border border-black/10 px-2.5 py-1 text-[11px] font-medium transition-colors hover:bg-[#111] hover:text-white">{p.name} ↗</a>
+          <a href={p.links[0].href} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full border border-black/10 px-2.5 py-1 text-[11px] font-medium press hover:bg-[#111] hover:text-white">{p.name} ↗</a>
         ) : (
           <span className="shrink-0 rounded-full bg-[#F3F2EE] px-2.5 py-1 text-[11px] font-medium text-[#55554F]">{p.name}</span>
         ))}
@@ -135,10 +136,12 @@ export default function Proof() {
                 <p className="pb-1.5 text-right font-mono text-[10px] lowercase text-[#8A8A85]">{stats[2].label}</p>
               </div>
               <div>
-                <div className="flex h-4 overflow-hidden rounded-full">
-                  {languages.map((l) => (
-                    <motion.span key={l.name} style={{ background: l.color }} initial={{ width: 0 }} whileInView={{ width: `${l.share}%` }} viewport={{ once: true }} transition={{ duration: 1.2, ease: EASE }} />
-                  ))}
+                <div className="h-4 overflow-hidden rounded-full bg-[#F3F2EE]">
+                  <motion.div className="flex h-full" initial={{ transform: "translateX(-100%)" }} whileInView={{ transform: "translateX(0%)" }} viewport={{ once: true }} transition={{ duration: 1.2, ease: EASE }}>
+                    {languages.map((l) => (
+                      <span key={l.name} style={{ background: l.color, width: `${l.share}%` }} />
+                    ))}
+                  </motion.div>
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {languages.map((l) => (

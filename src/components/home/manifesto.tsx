@@ -55,7 +55,9 @@ export default function Manifesto() {
   const path = useRef<HTMLDivElement>(null);
   const { scrollYProgress: reading } = useScroll({ target: text, offset: ["start 0.82", "end 0.5"] });
   const { scrollYProgress: travel } = useScroll({ target: path, offset: ["start 0.88", "start 0.42"] });
-  const packetLeft = useTransform(travel, (v) => `${10 + v * 80}%`);
+  // The packet rides the right end of its wrapper, so the wrapper only ever hangs off the left:
+  // off the right it would widen the page on a phone.
+  const packetX = useTransform(travel, (v) => `${(v - 1) * 100}%`);
 
   return (
     <section id="approach" className="px-4 py-28 md:px-8 md:py-40">
@@ -74,7 +76,9 @@ export default function Manifesto() {
           <div className="absolute left-[10%] right-[10%] top-[22px] h-px bg-[repeating-linear-gradient(90deg,#CFCBC2_0_5px,transparent_5px_10px)]" />
           <motion.div className="absolute left-[10%] right-[10%] top-[21px] h-[3px] origin-left rounded-full bg-[#FF6A3D]" style={{ scaleX: reduced ? 1 : travel }} />
           {!reduced && (
-            <motion.span className="absolute top-[22px] z-10 size-3 -translate-x-1/2 -translate-y-1/2 rounded-[3px] bg-[#FF6A3D] shadow-[0_0_0_4px_rgba(255,106,61,0.2),0_0_18px_rgba(255,106,61,0.9)]" style={{ left: packetLeft }} />
+            <motion.span className="absolute left-[10%] right-[10%] top-[22px] z-10 h-0" style={{ x: packetX }}>
+              <span className="absolute -right-1.5 -top-1.5 size-3 rounded-[3px] bg-[#FF6A3D] shadow-[0_0_0_4px_rgba(255,106,61,0.2),0_0_18px_rgba(255,106,61,0.9)]" />
+            </motion.span>
           )}
           <ol className="relative grid grid-cols-5">
             {PATH.map((stop, i) => (

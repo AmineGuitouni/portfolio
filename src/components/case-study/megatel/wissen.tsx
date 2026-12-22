@@ -190,8 +190,8 @@ function Cite({ n, show }: { n: number; show: boolean }) {
     <motion.sup
       className="ml-0.5 inline-flex size-3.5 items-center justify-center rounded-[4px] text-[8px] font-bold text-white"
       style={{ background: C.brand }}
-      initial={{ scale: 0 }}
-      animate={{ scale: 1 }}
+      initial={{ scale: 0.6, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
     >
       {n}
     </motion.sup>

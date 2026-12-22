@@ -146,7 +146,7 @@ export function KioskScreen({ active }: { active: boolean }) {
 
         {phase === "done" && (
           <motion.div key="done" className="flex flex-col items-center px-8 pt-8 text-center" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: EASE }}>
-            <motion.span className="flex size-14 items-center justify-center rounded-full" style={{ background: K.green }} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 16, delay: 0.1 }}>
+            <motion.span className="flex size-14 items-center justify-center rounded-full" style={{ background: K.green }} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 300, damping: 16, delay: 0.1 }}>
               <LuCheck className="size-7 text-[#0B1C2C]" strokeWidth={3} />
             </motion.span>
             <p className="mt-4 text-[26px] font-semibold tracking-tight">Payment Successful!</p>

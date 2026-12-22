@@ -3,12 +3,15 @@ import localFont from "next/font/local";
 import "./globals.css";
 
 const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
+  src: "./fonts/GeistVF.woff2",
   variable: "--font-geist-sans",
   weight: "100 900",
 });
+// Only small labels use the mono, so it does not hold up the first paint.
 const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
+  src: "./fonts/GeistMonoVF.woff2",
+  preload: false,
+  adjustFontFallback: false,
   variable: "--font-geist-mono",
   weight: "100 900",
 });

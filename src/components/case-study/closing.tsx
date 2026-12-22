@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Eyebrow, Magnetic, Reveal, serif } from "@/components/home/shared";
+import { Eyebrow, Glow, Magnetic, Reveal, serif } from "@/components/home/shared";
 import { profile, projects } from "@/data/portfolio";
 
 /** The end of every case study: the next project, a contact card and the footer. */
@@ -28,7 +28,7 @@ export default function Closing({ slug, accent = "#FF6A3D" }: { slug: string; ac
         </Link>
 
         <div className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-[#111] p-7 text-white md:p-10">
-          <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full opacity-40 blur-[90px]" style={{ background: accent, animation: "d5-blob 12s ease-in-out infinite" }} />
+          <Glow color={accent} size={256} blur={90} opacity={0.4} seconds={12} className="-right-20 -top-20" />
           <div className="relative">
             <Eyebrow dark>Contact</Eyebrow>
             <h2 className="mt-5 text-3xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-4xl">
@@ -44,13 +44,13 @@ export default function Closing({ slug, accent = "#FF6A3D" }: { slug: string; ac
                 href={profile.links.mail}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-2xl bg-white px-5 py-4 font-medium text-[#111] transition-colors hover:bg-[var(--accent)] hover:text-white"
+                className="group flex items-center justify-between rounded-2xl bg-white px-5 py-4 font-medium text-[#111] press [--press:0.985] hover:bg-[var(--accent)] hover:text-white"
                 style={{ "--accent": accent } as React.CSSProperties}
               >
                 Email me <span className="transition-transform group-hover:translate-x-1">→</span>
               </a>
             </Magnetic>
-            <Link href="/#work" className="flex items-center justify-between rounded-2xl border border-white/15 px-5 py-4 text-white/80 transition-colors hover:bg-white/5">
+            <Link href="/#work" className="flex items-center justify-between rounded-2xl border border-white/15 px-5 py-4 text-white/80 press [--press:0.985] hover:bg-white/5">
               All work <span>↩</span>
             </Link>
           </div>

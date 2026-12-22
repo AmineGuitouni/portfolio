@@ -258,7 +258,7 @@ export default function Tiers() {
               </div>
               <ol className="hidden shrink-0 gap-2 pb-2 lg:flex">
                 {CAPTIONS.map((_, i) => (
-                  <li key={i} className={`h-1.5 rounded-full transition-all duration-500 ${i === caption ? "w-8" : "w-1.5 bg-black/15"}`} style={i === caption ? { background: ACCENT } : undefined} />
+                  <li key={i} className={`h-1.5 rounded-full transition-[width,background-color] duration-500 ${i === caption ? "w-8" : "w-1.5 bg-black/15"}`} style={i === caption ? { background: ACCENT } : undefined} />
                 ))}
               </ol>
             </div>

@@ -94,12 +94,10 @@ export default function LaundererScene() {
                   <div className="relative mt-3 flex size-[120px] items-center justify-center">
                     {!detected &&
                       [0, 1, 2].map((i) => (
-                        <motion.span
+                        <span
                           key={i}
                           className="absolute size-16 rounded-full border-2"
-                          style={{ borderColor: K.accent }}
-                          animate={{ scale: [0.8, 1.9], opacity: [0.7, 0] }}
-                          transition={{ duration: 1.6, repeat: Infinity, delay: i * 0.5 }}
+                          style={{ "--from": 0.8, borderColor: K.accent, animation: `loop-ring 1.6s ease-out ${i * 0.5}s infinite backwards` } as React.CSSProperties}
                         />
                       ))}
                     <span className="flex size-16 items-center justify-center rounded-full" style={{ background: detected ? K.accent : K.surface, border: `1px solid ${K.cardStroke}` }}>
@@ -149,18 +147,18 @@ export default function LaundererScene() {
                   <div className="relative mt-3 h-[96px] w-[150px]">
                     <div className="absolute inset-x-6 top-[58px] h-2 rounded-full bg-black/60" />
                     <motion.div
-                      className="absolute left-1/2 flex h-[46px] w-[96px] -translate-x-1/2 items-center justify-center rounded-md text-[9px] font-black text-[#0f3d26]"
-                      style={{ background: "linear-gradient(135deg,#a7e3c0,#5fbf8c)", border: "1px solid rgba(255,255,255,0.4)" }}
-                      initial={{ top: 4, opacity: 1 }}
-                      animate={billIn ? { top: 54, opacity: 0, scaleY: 0.4 } : { top: 4, opacity: 1, scaleY: 1 }}
-                      transition={{ duration: 0.7, ease: "easeIn" }}
+                      className="absolute left-1/2 top-1 flex h-[46px] w-[96px] items-center justify-center rounded-md text-[9px] font-black text-[#0f3d26]"
+                      style={{ x: "-50%", background: "linear-gradient(135deg,#a7e3c0,#5fbf8c)", border: "1px solid rgba(255,255,255,0.4)" }}
+                      initial={{ y: 0, opacity: 1 }}
+                      animate={billIn ? { y: 50, opacity: 0, scaleY: 0.4 } : { y: 0, opacity: 1, scaleY: 1 }}
+                      transition={{ duration: 0.7, ease: [0.77, 0, 0.175, 1] }}
                     >
                       <LuBanknote className="mr-1 size-3.5" /> 20
                     </motion.div>
                   </div>
                   <div className="w-[160px]">
                     <div className="h-1.5 overflow-hidden rounded-full" style={{ background: K.surface }}>
-                      <motion.div className="h-full rounded-full" style={{ background: K.accent }} animate={{ width: billIn ? "100%" : "0%" }} transition={{ duration: 0.6, delay: 0.3 }} />
+                      <motion.div className="h-full origin-left rounded-full" style={{ background: K.accent }} initial={{ scaleX: 0 }} animate={{ scaleX: billIn ? 1 : 0 }} transition={{ duration: 0.6, delay: 0.3 }} />
                     </div>
                     <p className="mt-1 text-center text-[8px] font-semibold">USD {billIn ? "20.00" : "0.00"} / 20.00</p>
                   </div>
@@ -170,7 +168,7 @@ export default function LaundererScene() {
               {screen === "done" && (
                 <motion.div key="done" className="absolute inset-x-3 bottom-3 top-10 flex flex-col items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
                   {/* Bonus gift reveal (widgets/bonus_gift_reveal_overlay.dart) */}
-                  <motion.div className="relative mt-3" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 10 }}>
+                  <motion.div className="relative mt-3" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 300, damping: 14, opacity: { duration: 0.15 } }}>
                     {/* Lid hinges open from its left edge; positioned without a CSS translate so motion's rotate can't displace it */}
                     <motion.span
                       className="absolute -left-[3px] -top-[9px] h-[11px] w-[58px] rounded-[4px]"
@@ -205,9 +203,9 @@ export default function LaundererScene() {
             [0, 1, 2].map((i) => (
               <motion.span
                 key={i}
-                className="absolute top-[147px] size-1.5 rounded-full bg-[#46C987] shadow-[0_0_8px_#46C987]"
-                initial={{ left: 272, opacity: 0 }}
-                animate={{ left: 300, opacity: [0, 1, 0] }}
+                className="absolute left-[272px] top-[147px] size-1.5 rounded-full bg-[#46C987] shadow-[0_0_8px_#46C987]"
+                initial={{ x: 0, opacity: 0 }}
+                animate={{ x: 28, opacity: [0, 1, 0] }}
                 transition={{ duration: 0.45, delay: i * 0.12 }}
               />
             ))}

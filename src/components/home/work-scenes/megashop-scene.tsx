@@ -122,7 +122,7 @@ export default function MegaShopScene() {
               </AnimatePresence>
               <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1">
                 {[0, 1, 2, 3].map((i) => (
-                  <span key={i} className="h-1 rounded-full transition-all" style={{ width: i === 0 ? 12 : 4, background: i === 0 ? C.fg : C.outline }} />
+                  <span key={i} className="h-1 rounded-full" style={{ width: i === 0 ? 12 : 4, background: i === 0 ? C.fg : C.outline }} />
                 ))}
               </div>
             </div>
@@ -180,13 +180,13 @@ export default function MegaShopScene() {
               <div className="mt-1 flex gap-1.5 text-[7.5px] font-semibold">
                 <span className="flex items-center gap-1 rounded-md border bg-white px-2 py-1" style={{ borderColor: logoPlaced ? C.primary : C.high }}>
                   {logoPlaced ? (
-                    <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex size-3 items-center justify-center rounded-full text-white" style={{ background: C.primary }}>
+                    <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex size-3 items-center justify-center rounded-full text-white" style={{ background: C.primary }}>
                       <LuCheck className="size-2" />
                     </motion.span>
                   ) : (
-                    <motion.span animate={uploading ? { y: [0, -2, 0] } : {}} transition={{ duration: 0.5, repeat: Infinity }}>
+                    <span style={{ "--y": "-2px", animation: uploading ? "loop-bob 0.5s ease-in-out infinite" : undefined } as React.CSSProperties}>
                       <LuUpload className="size-2.5" style={{ color: C.primary }} />
-                    </motion.span>
+                    </span>
                   )}
                   Front · required
                 </span>
@@ -208,12 +208,13 @@ export default function MegaShopScene() {
           <AnimatePresence>
             {flying && (
               <motion.span
-                className="absolute size-3 rounded-full"
+                className="absolute left-0 top-0 size-3 rounded-full"
                 style={{ background: C.container, boxShadow: `0 0 12px ${C.container}` }}
-                initial={{ left: 342, top: 262, scale: 1 }}
-                animate={{ left: [342, 420, 452], top: [262, 110, 10], scale: [1, 0.8, 0.4] }}
+                initial={{ x: 342, y: 262, scale: 1 }}
+                animate={{ x: 452, y: 10, scale: 0.4 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.6, ease: "easeIn" }}
+                // Across first, then up: different curves on each axis bend the path into an arc.
+                transition={{ duration: 0.6, ease: [0.77, 0, 0.175, 1], x: { duration: 0.6, ease: [0.23, 1, 0.32, 1] } }}
               />
             )}
           </AnimatePresence>
@@ -234,7 +235,7 @@ export default function MegaShopScene() {
                 {typing ? (
                   <span className="flex gap-0.5 py-1" style={{ color: C.muted }}>
                     {[0, 1, 2].map((i) => (
-                      <motion.i key={i} className="size-1 rounded-full bg-current" animate={{ y: [0, -2, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.15 }} />
+                      <i key={i} className="size-1 rounded-full bg-current" style={{ "--y": "-2px", animation: `loop-bob 0.6s ease-in-out ${i * 0.15}s infinite` } as React.CSSProperties} />
                     ))}
                   </span>
                 ) : (

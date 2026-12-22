@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* The same curve as EASE in shared.tsx, for motion that runs in CSS. */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
   body {
     font-feature-settings: "rlig" 1, "calt" 1;
   }
@@ -20,6 +25,92 @@
   .lenis.lenis-smooth {
     scroll-behavior: auto !important;
   }
+}
+
+@layer components {
+  /* Anything you can press gives a little under the finger. `scale` is its own property, so it
+     adds to whatever transform the element already has. Large targets set --press closer to 1. */
+  .press {
+    transition:
+      scale 160ms var(--ease-out),
+      transform 200ms var(--ease-out),
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      filter 150ms ease;
+  }
+  .press:active {
+    scale: var(--press, 0.97);
+  }
+
+  /* First-screen entrances. In CSS, not Motion, so they play as soon as the page paints instead
+     of waiting for the JavaScript to arrive. --d is the delay. */
+  .enter-rise {
+    animation: enter-rise 0.9s var(--ease-out) var(--d, 0s) backwards;
+  }
+  .enter-up {
+    animation: enter-up 0.7s var(--ease-out) var(--d, 0s) backwards;
+  }
+}
+
+@keyframes enter-rise {
+  from { transform: translateY(112%); }
+}
+@keyframes enter-up {
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+/* Loops. Only transform and opacity, so they run off the main thread, and smooth-scroll.tsx puts
+   them to sleep while they are off screen. */
+[data-asleep],
+[data-asleep] *,
+[data-asleep] *::before,
+[data-asleep] *::after {
+  animation-play-state: paused !important;
+}
+@keyframes loop-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes loop-blink {
+  50% { opacity: var(--low, 0.25); }
+}
+@keyframes loop-bob {
+  50% { transform: translateY(var(--y, -3px)); }
+}
+/* Crosses its parent: put it on a wrapper as wide (or tall) as the distance to cover. */
+@keyframes loop-across {
+  to { transform: translateX(100%); }
+}
+@keyframes loop-down {
+  to { transform: translateY(100%); }
+}
+@keyframes loop-ring {
+  from { transform: scale(var(--from, 1)); opacity: 0.8; }
+  to { transform: scale(var(--to, 1.9)); opacity: 0; }
+}
+@keyframes loop-bar {
+  0%, 100% { transform: scaleY(var(--low, 0.25)); }
+  50% { transform: scaleY(1); }
+}
+@keyframes loop-wave {
+  0%, 100% { transform: scaleY(0.15); }
+  25% { transform: scaleY(var(--a)); }
+  50% { transform: scaleY(0.2); }
+  75% { transform: scaleY(var(--b)); }
+}
+@keyframes loop-wander {
+  0%, 100% { transform: translate(55%, 55%); }
+  25% { transform: translate(72%, 40%); }
+  50% { transform: translate(62%, 70%); }
+  75% { transform: translate(80%, 50%); }
+}
+@keyframes loop-sheen {
+  from { transform: translateX(-3rem); }
+  55%, 100% { transform: translateX(calc(100% + 1rem)); }
+}
+@keyframes loop-hover {
+  0%, 100% { transform: rotateX(57deg) rotateZ(-45deg); }
+  50% { transform: translateZ(7px) rotateX(57deg) rotateZ(-45deg); }
 }
 
 @keyframes d5-blob {
@@ -40,9 +131,15 @@
   to { stroke-dashoffset: -18; }
 }
 @keyframes mt-flow {
-  0% { left: 0%; opacity: 0; }
+  0% { transform: translateX(-100%); opacity: 0; }
   8%, 92% { opacity: 1; }
-  100% { left: 100%; opacity: 0; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+
+/* Certifications: a cell lighting up as the ripple from a docking badge passes through it. */
+@keyframes cert-ripple {
+  0%, 100% { opacity: 0; }
+  30% { opacity: var(--peak); }
 }
 
 /* Selected work. A plain list of cards by default. */
@@ -70,6 +167,7 @@
   *,
   *::before,
   *::after {
+    animation-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;

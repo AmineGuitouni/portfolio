@@ -63,7 +63,7 @@ function MiniScreen({ seed, focus, t }: { seed: number; focus?: boolean; t: numb
         <div className="mx-[12%] mt-[14%] h-[30%] rounded-[2px] bg-[#ecfdf3]" />
         <div className="mx-[12%] mt-[10%] h-[30%] rounded-[2px] bg-[#fffbeb]" />
       </div>
-      {focus && <span className="absolute size-2 rounded-full border border-white bg-[#111] transition-all duration-100" style={{ left: `${cx}%`, top: `${cy}%` }} />}
+      {focus && <span className="absolute size-2 rounded-full border border-white bg-[#111] transition-[left,top] duration-100" style={{ left: `${cx}%`, top: `${cy}%` }} />}
     </div>
   );
 }
@@ -117,7 +117,7 @@ function StateMachine({ active }: { active: boolean }) {
           return (
             <div
               key={s}
-              className="rounded-lg border px-2 py-2.5 text-center font-mono text-[11px] transition-all duration-300"
+              className="rounded-lg border px-2 py-2.5 text-center font-mono text-[11px] transition-colors duration-300"
               style={on ? { borderColor: tone(s), color: tone(s), background: `${tone(s)}1a` } : { borderColor: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.4)" }}
             >
               {s}
@@ -192,11 +192,9 @@ export default function Supervision() {
             {!reduced && (
               <motion.div className="absolute left-[22px] right-[calc(20%-22px)] top-[22px] hidden md:block" style={{ opacity: flowing }}>
                 {[0, 1, 2, 3].map((k) => (
-                  <span
-                    key={k}
-                    className="absolute top-0 size-2 -translate-y-1/2 rounded-[2px] shadow-[0_0_14px_rgba(255,106,61,0.9)]"
-                    style={{ background: k % 2 ? "#fff" : ACCENT, animation: `mt-flow 3.2s linear ${k * 0.8}s infinite` }}
-                  />
+                  <span key={k} className="absolute inset-x-0 top-0" style={{ animation: `mt-flow 3.2s linear ${k * -0.8}s infinite` }}>
+                    <span className="absolute -right-1 -top-1 size-2 rounded-[2px] shadow-[0_0_14px_rgba(255,106,61,0.9)]" style={{ background: k % 2 ? "#fff" : ACCENT }} />
+                  </span>
                 ))}
               </motion.div>
             )}

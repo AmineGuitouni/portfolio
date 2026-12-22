@@ -2,24 +2,29 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
-import { LuTrophy } from "react-icons/lu";
+import { AnimatePresence, motion, useInView, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
+import { LuBadgeCheck, LuTrophy } from "react-icons/lu";
 import { CountUp } from "./demo-tiles";
 import SignalField from "./signal-field";
-import { EASE, Magnetic, serif, useClock, usePrefersReducedMotion } from "./shared";
+import { EASE, Glow, Magnetic, serif, useClock, usePrefersReducedMotion } from "./shared";
 import { TechIcon } from "@/components/tech-icons";
-import { profile, recognition, stats } from "@/data/portfolio";
+import { certifications, profile, recognition, stats } from "@/data/portfolio";
+
+const latestCert = certifications[certifications.length - 1];
 
 const WORDS = ["ships", "scales", "streams", "thinks"];
 
 function RotatingWord() {
   const [i, setI] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const visible = useInView(ref);
   useEffect(() => {
+    if (!visible) return;
     const id = setInterval(() => setI((v) => (v + 1) % WORDS.length), 2200);
     return () => clearInterval(id);
-  }, []);
+  }, [visible]);
   return (
-    <span className="relative inline-flex h-[1.1em] overflow-hidden align-bottom">
+    <span ref={ref} className="relative inline-flex h-[1.1em] overflow-hidden align-bottom">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={WORDS[i]}
@@ -40,9 +45,9 @@ function RotatingWord() {
 function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
   return (
     <span aria-hidden className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
-      <motion.span className="block" initial={{ y: "112%" }} animate={{ y: 0 }} transition={{ duration: 1.1, ease: EASE, delay }}>
+      <span className="enter-rise block" style={{ "--d": `${delay}s` } as React.CSSProperties}>
         {children}
-      </motion.span>
+      </span>
     </span>
   );
 }
@@ -67,19 +72,16 @@ export default function Hero() {
         py.set(0);
       }}
     >
-      <div className="pointer-events-none absolute -right-20 top-10 size-[480px] rounded-full bg-[#FFB199] opacity-45 blur-[90px]" style={{ animation: "d5-blob 14s ease-in-out infinite" }} />
-      <div className="pointer-events-none absolute -left-32 top-60 size-[420px] rounded-full bg-[#9DB8FF] opacity-35 blur-[90px]" style={{ animation: "d5-blob 18s ease-in-out infinite reverse" }} />
+      <Glow color="#FFB199" size={480} blur={90} opacity={0.45} seconds={14} className="-right-20 top-10" />
+      <Glow color="#9DB8FF" size={420} blur={90} opacity={0.35} seconds={18} reverse className="-left-32 top-60" />
       <SignalField className="[mask-image:radial-gradient(80%_75%_at_50%_38%,black_30%,transparent)]" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <motion.a
+            <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-3 py-1.5 text-sm backdrop-blur transition-colors hover:border-black/25"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              className="enter-up press inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-3 py-1.5 text-sm backdrop-blur hover:border-black/25"
             >
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#00B37E] opacity-70" />
@@ -87,52 +89,54 @@ export default function Hero() {
               </span>
               Available for new projects
               <span className="text-[#8A8A85]">→</span>
-            </motion.a>
-            <motion.a
+            </a>
+            <a
               href="#experience"
-              className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-[#E9C46A] bg-[#FBF1D6] px-3 py-1.5 text-sm font-medium text-[#7A5A12] transition-colors hover:bg-[#F6E6B8]"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              className="enter-up press relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-[#E9C46A] bg-[#FBF1D6] px-3 py-1.5 text-sm font-medium text-[#7A5A12] hover:bg-[#F6E6B8]"
+              style={{ "--d": "0.06s" } as React.CSSProperties}
             >
               <LuTrophy className="size-3.5" />
               Best PFE {recognition.date.split(" ")[1]} · ISIMA
-            </motion.a>
+            </a>
+            <a
+              href="#certifications"
+              className="enter-up press inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium hover:brightness-95"
+              // The issuer's colour, thinned out over white for the fill
+              style={{ "--d": "0.1s", color: latestCert.ink, borderColor: `${latestCert.accent}80`, background: `color-mix(in srgb, ${latestCert.accent} 14%, white)` } as React.CSSProperties}
+            >
+              <LuBadgeCheck className="size-3.5" />
+              {latestCert.short}
+            </a>
           </div>
 
           <h1 aria-label={`Software that ${WORDS.join(", ")}.`} className="mt-6 text-[clamp(2.75rem,7vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
-            <Line delay={0.1}>Software that</Line>
-            <Line delay={0.22}>
+            <Line delay={0.04}>Software that</Line>
+            <Line delay={0.12}>
               <RotatingWord />
             </Line>
           </h1>
 
-          <motion.p
-            className="mt-6 max-w-xl text-lg leading-relaxed text-[#55554F]"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.35 }}
-          >
+          <p className="enter-up mt-6 max-w-xl text-lg leading-relaxed text-[#55554F]" style={{ "--d": "0.16s" } as React.CSSProperties}>
             I’m <span className="font-medium text-[#111]">Amine Guitouni</span>, a full-stack & systems engineer. I build platforms end to end — React interfaces, Go and Rust services, PostgreSQL data and AI that does real work.
-          </motion.p>
+          </p>
 
-          <motion.div className="mt-8 flex flex-wrap gap-3" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.45 }}>
+          <div className="enter-up mt-8 flex flex-wrap gap-3" style={{ "--d": "0.22s" } as React.CSSProperties}>
             <Magnetic>
-              <a href="#proof" className="block rounded-full bg-[#111] px-6 py-3 font-medium text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] transition-transform hover:scale-[1.03]">See it running ↓</a>
+              <a href="#proof" className="block rounded-full border border-transparent bg-[#111] px-6 py-3 font-medium text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] press hover:scale-[1.03]">See it running ↓</a>
             </Magnetic>
             <Magnetic>
-              <a href={profile.links.cv} target="_blank" rel="noopener noreferrer" className="block rounded-full border border-black/10 bg-white px-6 py-3 font-medium transition-colors hover:border-black/30">Résumé ↗</a>
+              <a href={profile.links.cv} target="_blank" rel="noopener noreferrer" className="block rounded-full border border-black/10 bg-white px-6 py-3 font-medium press hover:border-black/30">Résumé ↗</a>
             </Magnetic>
-          </motion.div>
+          </div>
 
-          <motion.div className="mt-10 flex gap-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.9, delay: 0.6 }}>
+          <div className="enter-up mt-10 flex gap-8" style={{ "--d": "0.28s" } as React.CSSProperties}>
             {stats.slice(0, 3).map((s) => (
               <div key={s.label}>
                 <p className="text-3xl font-semibold tracking-tight"><CountUp to={s.value} suffix={s.suffix} /></p>
                 <p className="mt-1 max-w-[12ch] text-xs leading-tight text-[#8A8A85]">{s.label}</p>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         <Portrait px={px} py={py} />

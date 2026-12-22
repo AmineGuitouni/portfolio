@@ -32,14 +32,14 @@ export default function CaseNav({
               key={c.id}
               href={`#${c.id}`}
               aria-current={active === c.id ? "location" : undefined}
-              className={`relative rounded-full px-3 py-1.5 transition-colors ${active === c.id ? "text-[#111]" : "text-[#55554F] hover:text-[#111]"}`}
+              className={`relative rounded-full px-3 py-1.5 press ${active === c.id ? "text-[#111]" : "text-[#55554F] hover:text-[#111]"}`}
             >
               {active === c.id && <motion.span layoutId="case-nav-active" className="absolute inset-0 rounded-full bg-black/[0.06]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
               <span className="relative">{c.label}</span>
             </a>
           ))}
         </div>
-        <Link href="/#contact" className="rounded-full bg-[#111] px-4 py-2 text-sm font-medium text-white transition-transform hover:scale-[1.03]">
+        <Link href="/#contact" className="rounded-full bg-[#111] px-4 py-2 text-sm font-medium text-white press hover:scale-[1.03]">
           Let’s talk
         </Link>
         <motion.span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left" style={{ scaleX: progress, background: accent }} />

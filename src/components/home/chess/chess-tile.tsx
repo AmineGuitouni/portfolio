@@ -58,7 +58,7 @@ function Board({ pieces, last, selected, targets, check, onSquare, evalPct, chil
   return (
     <div className="mx-auto flex w-full max-w-[440px] gap-2">
       <div className="relative w-2.5 shrink-0 overflow-hidden rounded-full bg-[#1A1A1A] ring-1 ring-black/15">
-        <motion.div className="absolute inset-x-0 bottom-0 bg-white" animate={{ height: `${evalPct}%` }} transition={{ type: "spring", stiffness: 80, damping: 20 }} />
+        <motion.div className="absolute inset-0 origin-bottom bg-white" initial={false} animate={{ scaleY: evalPct / 100 }} transition={{ type: "spring", stiffness: 80, damping: 20 }} />
       </div>
       <div className="relative aspect-square min-w-0 flex-1 overflow-hidden rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.35)]">
         <div className="grid size-full grid-cols-8 grid-rows-8">
@@ -92,13 +92,15 @@ function Board({ pieces, last, selected, targets, check, onSquare, evalPct, chil
           {pieces.map((piece) => (
             <motion.img
               key={piece.id}
+              loading="lazy"
               src={`/work/chess/${NAMES[letter(piece.code)]}-${isWhite(piece.code) ? "w" : "b"}.svg`}
               alt=""
               draggable={false}
-              className="pointer-events-none absolute size-[12.5%] select-none p-[0.4%]"
+              className="pointer-events-none absolute left-0 top-0 size-[12.5%] select-none p-[0.4%]"
               style={{ zIndex: last?.[1] === piece.square ? 2 : 1 }}
               initial={false}
-              animate={{ left: `${fileOf(piece.square) * 12.5}%`, top: `${(piece.square >> 3) * 12.5}%`, opacity: 1, scale: 1 }}
+              // Pieces are one square wide, so 100% of their own size is one square.
+              animate={{ x: `${fileOf(piece.square) * 100}%`, y: `${(piece.square >> 3) * 100}%`, opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.4, transition: { duration: 0.18 } }}
               transition={{ type: "spring", stiffness: 260, damping: 26 }}
             />
@@ -220,7 +222,7 @@ function Replay({ onPlay }: { onPlay: () => void }) {
         <button
           type="button"
           onClick={onPlay}
-          className="group flex h-11 items-center justify-between rounded-xl bg-[#111] pl-4 pr-1.5 text-sm font-medium text-white transition-transform duration-300 hover:scale-[1.015] active:scale-[0.99]"
+          className="group flex h-11 items-center justify-between rounded-xl bg-[#111] pl-4 pr-1.5 text-sm font-medium text-white press hover:scale-[1.015]"
         >
           <span className="flex items-center gap-2.5">
             <span className="relative flex size-2">
@@ -392,7 +394,7 @@ function Play({ onExit }: { onExit: () => void }) {
               <p className="text-sm text-white/70">
                 {mateFor === "white" ? "You beat it. Well played." : mateFor === "black" ? "The engine takes this one." : result.detail}
               </p>
-              <button type="button" onClick={rematch} className="mt-3 rounded-full bg-white px-4 py-2 text-sm font-medium text-[#111] transition-transform hover:scale-[1.04]">
+              <button type="button" onClick={rematch} className="mt-3 rounded-full bg-white px-4 py-2 text-sm font-medium text-[#111] press hover:scale-[1.04]">
                 Rematch
               </button>
             </motion.div>
@@ -423,10 +425,10 @@ function Play({ onExit }: { onExit: () => void }) {
             <span className={`relative inline-flex size-2 rounded-full ${phase === "engine" || phase === "loading" ? "bg-[#FF6A3D]" : phase === "you" ? "bg-[#00B37E]" : "bg-[#8A8A85]"}`} />
           </span>
           <p className="min-w-0 flex-1 truncate text-sm font-medium" aria-live="polite">{status}</p>
-          <button type="button" onClick={rematch} aria-label="New game" title="New game" className="flex size-8 shrink-0 items-center justify-center rounded-lg text-[#55554F] transition-colors hover:bg-[#F3F2EE] hover:text-[#111]">
+          <button type="button" onClick={rematch} aria-label="New game" title="New game" className="flex size-8 shrink-0 items-center justify-center rounded-lg text-[#55554F] press hover:bg-[#F3F2EE] hover:text-[#111]">
             <LuRotateCcw className="size-4" />
           </button>
-          <button type="button" onClick={onExit} aria-label="Back to the replay" title="Back to the replay" className="flex size-8 shrink-0 items-center justify-center rounded-lg text-[#55554F] transition-colors hover:bg-[#F3F2EE] hover:text-[#111]">
+          <button type="button" onClick={onExit} aria-label="Back to the replay" title="Back to the replay" className="flex size-8 shrink-0 items-center justify-center rounded-lg text-[#55554F] press hover:bg-[#F3F2EE] hover:text-[#111]">
             <LuX className="size-4" />
           </button>
         </div>

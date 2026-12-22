@@ -175,7 +175,7 @@ export function InterviewScreen({ active, keyboard = false }: { active: boolean;
             setInteracted(true);
             setPaused(true);
           }}
-          className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10px] font-semibold transition-colors hover:bg-[#fff1e6]"
+          className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10px] font-semibold press hover:bg-[#fff1e6]"
           style={{ borderColor: C.borderStrong, color: C.action }}
         >
           <LuPause className="size-3" /> Pause for follow-up
@@ -206,7 +206,7 @@ export function InterviewScreen({ active, keyboard = false }: { active: boolean;
                       key={opt.label}
                       type="button"
                       onClick={() => choose(i, true)}
-                      className="flex w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-[12px] font-semibold transition-colors duration-200 hover:border-[#d3570d]"
+                      className="flex w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-[12px] font-semibold press duration-200 hover:border-[#d3570d]"
                       style={on ? { background: C.brand, borderColor: C.brand, color: "white" } : { background: "white", borderColor: C.borderStrong }}
                     >
                       <Kbd dark={on}>{i + 1}</Kbd>

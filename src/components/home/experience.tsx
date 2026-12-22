@@ -17,7 +17,7 @@ function RequestButton({ what }: { what: string }) {
   return (
     <a
       href={requestHref(what)}
-      className="inline-flex items-center gap-1.5 rounded-full bg-[#111] px-3.5 py-2 text-xs font-medium text-white transition-transform hover:scale-[1.03]"
+      className="inline-flex items-center gap-1.5 rounded-full bg-[#111] px-3.5 py-2 text-xs font-medium text-white press hover:scale-[1.03]"
     >
       <LuMail className="size-3.5" /> Request a copy
     </a>
@@ -26,7 +26,7 @@ function RequestButton({ what }: { what: string }) {
 
 function ProjectLink({ slug }: { slug: string }) {
   return (
-    <a href={`#work-${slug}`} className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-3.5 py-2 text-xs font-medium transition-colors hover:border-black/30">
+    <a href={`#work-${slug}`} className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-3.5 py-2 text-xs font-medium press hover:border-black/30">
       See the project <LuArrowUpRight className="size-3.5" />
     </a>
   );
@@ -51,12 +51,17 @@ export default function Experience() {
           viewport={{ once: true, margin: "-10% 0px" }}
           transition={{ duration: 0.8, ease: EASE }}
         >
+          {/* One gleam as the award arrives; repeating it would pull at the eye while reading. */}
           <motion.span
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 w-24 -skew-x-12 bg-gradient-to-r from-transparent via-[#FFF3C4] to-transparent opacity-80"
-            animate={{ left: ["-15%", "115%"] }}
-            transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 3, ease: "easeInOut" }}
-          />
+            className="pointer-events-none absolute inset-0 motion-reduce:hidden"
+            initial={{ transform: "translateX(-9rem)" }}
+            whileInView={{ transform: "translateX(calc(100% + 3rem))" }}
+            viewport={{ once: true, margin: "-10% 0px" }}
+            transition={{ duration: 1.8, ease: "easeInOut", delay: 0.45 }}
+          >
+            <span className="absolute inset-y-0 left-0 w-24 -skew-x-12 bg-gradient-to-r from-transparent via-[#FFF3C4] to-transparent opacity-80" />
+          </motion.span>
           <div className="relative flex flex-col gap-5 md:flex-row md:items-center">
             <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#F6D27A,#E2B04A)] text-[#4A3305] shadow-[0_10px_24px_-10px_rgba(226,176,74,0.9)]">
               <LuTrophy className="size-7" />
@@ -71,7 +76,7 @@ export default function Experience() {
             <button
               onClick={() => toggle("award")}
               aria-expanded={open === "award"}
-              className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-[#FBF1D6] px-3.5 py-2 text-xs font-medium text-[#7A5A12] transition-colors hover:bg-[#F6E6B8] md:self-center"
+              className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-[#FBF1D6] px-3.5 py-2 text-xs font-medium text-[#7A5A12] press hover:bg-[#F6E6B8] md:self-center"
             >
               <LuFileCheck className="size-3.5" /> Signed certificate
               <LuChevronDown className={`size-3.5 transition-transform duration-300 ${open === "award" ? "rotate-180" : ""}`} />
@@ -134,7 +139,7 @@ export default function Experience() {
                   <button
                     onClick={() => toggle(e.id)}
                     aria-expanded={isOpen}
-                    className="inline-flex items-center gap-1.5 self-start justify-self-start rounded-full bg-[#E9F7EF] px-3.5 py-2 text-xs font-medium text-[#0F7A4D] transition-colors hover:bg-[#D7F0E2]"
+                    className="inline-flex items-center gap-1.5 self-start justify-self-start rounded-full bg-[#E9F7EF] px-3.5 py-2 text-xs font-medium text-[#0F7A4D] press hover:bg-[#D7F0E2]"
                   >
                     <LuFileCheck className="size-3.5" /> Signed letter
                     <LuChevronDown className={`size-3.5 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />

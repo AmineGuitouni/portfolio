@@ -127,10 +127,10 @@ export function LedgerScreen({ active }: { active: boolean }) {
       </motion.div>
 
       <div className="absolute inset-x-6 bottom-4 flex items-center gap-2">
-        <button type="button" onClick={() => send("replay")} className="flex items-center gap-1.5 rounded-full bg-[#111] px-3.5 py-2 text-[12px] font-medium text-white transition-transform hover:scale-[1.03] active:scale-95">
+        <button type="button" onClick={() => send("replay")} className="flex items-center gap-1.5 rounded-full bg-[#111] px-3.5 py-2 text-[12px] font-medium text-white press hover:scale-[1.03] active:scale-95">
           <LuRotateCcw className="size-3.5" /> Post the cash load again
         </button>
-        <button type="button" onClick={() => send("tamper")} className="rounded-full border border-black/10 bg-white px-3.5 py-2 text-[12px] font-medium transition-transform hover:scale-[1.03] active:scale-95">
+        <button type="button" onClick={() => send("tamper")} className="rounded-full border border-black/10 bg-white px-3.5 py-2 text-[12px] font-medium press hover:scale-[1.03] active:scale-95">
           Same key, $100
         </button>
         <AnimatePresence>
